@@ -1,6 +1,6 @@
 #!/bin/bash
 
-# Vite-build-script: ”vite-build-script” wich
+# Vite-build-script: ”vite-build-script” which
 # belongs to the ”mish/browser/” directory
 
 # Production directory is ”../server/”
@@ -18,5 +18,5 @@ hint=' · for modern browsers only · '
 echo $mestxt$hint > ${messcat}buildstamp.txt
 echo "...done. Remember rebuild before git push!"
 date;
-
+node -v
 pnpm vite build --mode='production' --emptyOutDir --outDir=$prodcat --watch

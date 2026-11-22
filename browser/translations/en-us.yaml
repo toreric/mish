@@ -156,7 +156,7 @@ blockFirefox: "Unfortunately, full-size images cannot yet be viewed with\n
               Firefox browsers. Hopefully this will be fixed soon."
 button:
   add:       Add
-  ok:        "Yes"
+  ok:        Yes
   backgtitle: Change background
   cancel:    Cancel
   close:     Close
@@ -166,7 +166,7 @@ button:
   dosub:     Make a new subalbum
   findIn:    Search in
   findDupNames: Find duplicate names
-  getFavorites: Retrieve favorites
+  getFavorites: My favorites
   keywords:  Keywords
   #the initial 1 means link==true, move==false
   linkFunc:  1Link to the selected album

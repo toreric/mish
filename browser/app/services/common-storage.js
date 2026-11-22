@@ -7,7 +7,7 @@ import { htmlSafe } from '@ember/template';
 
 // import { replace } from 'tar';
 // import { query } from 'express';
-import he from 'he';
+import * as he from 'he';
 // USE: <div title={{he.decode 'text'}}></div> ['he' = HTML entities]
 // or  txt = he.decode('text')  or  txt = he.encode('text')
 

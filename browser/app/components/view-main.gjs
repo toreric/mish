@@ -9,7 +9,7 @@ import { fn } from '@ember/helper';
 import { on } from '@ember/modifier';
 import t from 'ember-intl/helpers/t';
 import { htmlSafe } from '@ember/template';
-import he from 'he';
+import * as he from 'he';
 // USE: <div title={{he.decode 'text'}}></div> he = HTML entities
 // or  txt = he.decode('text')  or  txt = he.encode('text')
 import { MenuImage } from './menu-image';
@@ -128,6 +128,7 @@ class SubAlbums extends Component {
   }
 
   toggDia = async () => {
+    this.z.closeDialog('dialogFavorites');
     this.z.albumTools = true;
     this.z.toolsVisible = !this.z.toolsVisible;
   }

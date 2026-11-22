@@ -53,6 +53,7 @@ export class ButtonsLeft extends Component {
   }
 
   toggDia = () => {
+    this.z.closeDialog('dialogFavorites');
     this.z.albumTools = false;
     this.z.toolsVisible = !this.z.toolsVisible;
   }

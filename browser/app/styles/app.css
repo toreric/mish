@@ -303,8 +303,7 @@ button.updText {
 }
 textarea.favorites {
   background: #f0f0e0;
-  width: 28rem;
-  border-radius: 0;
+  width: 25rem;
 }
 #notes textarea {
   font-family: Georgia, "Times New Roman", Times, serif !important;

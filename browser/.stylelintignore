@@ -6,3 +6,6 @@
 
 # addons
 /.node_modules.ember-try/
+
+# messy CSS
+app/styles/app.css

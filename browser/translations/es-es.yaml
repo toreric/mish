@@ -166,7 +166,7 @@ button:
   dosub:     Crear un nuevo subálbum
   findIn:    Buscar en
   findDupNames: Buscar nombres duplicados
-  getFavorites: Obtener favoritas
+  getFavorites: Mis favoritas
   keywords:  Palabras clave
   #the initial 1 means link==true, move==false
   linkFunc:  1Enlace al álbum seleccionado
@@ -435,7 +435,7 @@ write:
   setPoop: Mostrar clics del ratón (temporalmente)
   setEraseOriginal: Erase original with link (WARNING!)
   tmpAlb: Álbum para uso temporal
-  tool0: "Choose for <b>{a}</b>:"
+  tool0: "Elija para <b>{a}</b>:"
   tool01: "Para <b>todos los álbumes</b> de esta colección, elija:"
   tool1: Eliminar el álbum (debe estar vacío)
   tool2: Crear un subálbum

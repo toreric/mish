@@ -61,10 +61,10 @@ export class MenuMain extends Component {
     await new Promise (z => setTimeout (z, 699)); // selectRoot, ensurance!?
     // The wait reason: Sometimes getAlbumDirs is unsuspectedly null
 
-    // Retreive the albums list of this collection (root album).
-    // If the argment is false, _imdb_ignore.txt in the chosen
-    // root album is read by the server, and mentioned albums
-    // with subalbums are removed from the list:
+    // Retreive the albums list of this collection (root album) from the server.
+    // If the argment (allow.Textedit) is false, _imdb_ignore.txt in the chosen
+    // root album is read by the server, and mentioned albums with subalbums
+    // are removed from the albums list, else not:
     let tmp = await this.z.getAlbumDirs(allow.textEdit);
     if (tmp === null) return;
     let arr = tmp.split(LF);

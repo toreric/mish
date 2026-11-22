@@ -15,5 +15,7 @@ minimumReleaseAgeExclude:
   - '@embroider/shared-internals@3.1.1'
   - '@embroider/vite@1.7.6'
 peerDependencyRules:
-  ignoreMissing:
-    - "@babel/core"
+  allowedVersions:
+    "@babel/core": "8"
+    "eslint": "10"
+    "ember-cli-htmlbars": "7"

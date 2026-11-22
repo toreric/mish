@@ -35,7 +35,7 @@ import { ViewMain } from './view-main';
 import RefreshThis from './refresh-this';
 import { Spinner } from './spinner';
 
-import he from 'he';
+import * as he from 'he';
 // USE: <div title={{he.decode 'text'}}></div> ['he' = HTML entities]
 // or  txt = he.decode('text')  or  txt = he.encode('text')
 

@@ -165,7 +165,7 @@ button:
   dosub:     Ein neues Unteralbum erstellen
   findIn:    Suche in
   findDupNames: Doppelte Namen finden
-  getFavorites: Favoriten abrufen
+  getFavorites: Meine Favoriten
   keywords:  Stichwörter
   #the initial 1 means link==true, move==false
   linkFunc:  1Zum ausgewählten Album verlinken

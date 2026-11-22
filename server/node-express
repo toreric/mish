@@ -54,6 +54,7 @@ if [[ $IMDB_ROOT != '""' ]]; then
 else
   echo "IMDB_ROOT = [user choice]"
 fi
+echo NodeJS `node -v`
 echo -n "##### Starting the Node server "`date`
 # Note that Node JS may be installed as either 'node', 'nodejs', or both
 # Start the Express server. NOTE: server.js contains `import express from 'express'`
