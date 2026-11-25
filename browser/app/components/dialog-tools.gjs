@@ -81,11 +81,11 @@ uploadPhoto = async (file) => {
     this.tool = elRadio.id;
     if (this.tool === 'util2') this.clearInput('newAlbNam'); // Create album
     if (this.tool === 'util9') { // Manage own favorite images
-      // Simulate clicking button.ok + closing this (look _here_):
-      await new Promise (z => setTimeout (z, 555)); //wait to show
-      this.z.toolsVisible = false; //close this dialog
-      this.z.displayNames = 'block'; //show image names
+      // Wait 5 secs, then simulate click button.ok + closing this (look _here_):
+      await new Promise (z => setTimeout (z, 5000)); //wait to show
       this.z.openDialog('dialogFavorites'); //open the favorites dialog
+      // this.z.toolsVisible = false; //close that dialog (done in z)
+      this.z.displayNames = 'block'; //show image names
     }
     if (this.tool === 'util3') this.z.displayNames = 'block'; //sort by name=>show names
   }
@@ -727,7 +727,7 @@ uploadPhoto = async (file) => {
           {{else if (eq this.tool 'util9')}}
 
             <b>{{t 'write.tool9'}}?</b>&nbsp;
-            {{!-- This will never be clicked, see _here_! --}}
+            {{!-- This will self-click after a few seconds, see _here_! --}}
             <button type="button" {{on 'click' (fn this.z.openDialog 'dialogFavorites')}}>{{t 'button.ok'}}</button><br>
 
           {{/if}}
@@ -753,7 +753,7 @@ uploadPhoto = async (file) => {
           {{#if this.countImgs}}
             {{t 'found'}} {{t 'dupImgNames'}}: {{{this.countImgs}}}<br>
             <button class="show" type="button" {{on 'click' this.doDupNamesShow}}>
-              {{t 'button.show'}} <b>{{this.z.handsomize2sp this.z.picFound}}</b>
+              {{t 'button.showin'}} <b>{{this.z.handsomize2sp this.z.picFound}}</b>
             </button><br>
           {{else}}
             {{!-- {{{t 'write.noDupNamesFound' a=this.imdbDirName}}}<br> --}}

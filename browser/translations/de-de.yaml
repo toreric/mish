@@ -182,7 +182,8 @@ button:
   rights:    Rechteinformation
   save:      Speichern
   saveclose: Speichern und schließen
-  show:      Alle anzeigen in
+  show:      Anzeigen
+  showin:    Alle anzeigen in
   sort:      Sortieren
   upload:    Hochladen
 

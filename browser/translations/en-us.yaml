@@ -183,7 +183,8 @@ button:
   rightsinfo: Rights information
   save:      Save
   saveclose: Save and close
-  show:      Show all in
+  show:      Show
+  showin:    Show all in
   sort:      Sort
   upload:    Upload
 

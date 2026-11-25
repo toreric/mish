@@ -37,29 +37,34 @@ export class DialogFavorites extends Component {
       this.nameArr = textEl.value;
       if (this.nameArr) {
         this.nameArr = this.nameArr.replace(/\n\n*/g, LF).trim();
-          this.z.loli('nameArr:\n' + this.nameArr, 'color:yellow');
         this.realArr = this.nameArr.split(LF);
-        // textEl.innerHTML = this.realArr.map(line => `<div>${line}</div>`).join(LF);
-        textEl.value = this.nameArr;
+        // if first line is header: convert blanks
+        if (this.realArr[0][0] === '#') this.realArr[0] = this.realArr[0].replace(/ /g, '_');
         let tmp = ''
         for (let i=0;i<this.realArr.length;i++) {
+          this.realArr[i] = this.realArr[i].replace(/ /g, ''); // Blanks not allowed
           tmp += LF + i;
         }
-        countEl.value = tmp.slice(1);
+        this.nameArr = this.realArr.join(LF);
+        textEl.value = this.nameArr; // The <textarea> content
+          // this.z.loli('nameArr:\n' + this.nameArr, 'color:yellow');
+        countEl.value = tmp.slice(1); // The counter column besides the <textarea>
         this.z.setCookie('mish_favorites', this.realArr.join(','));
       } else {
         this.realArr = this.z.getCookie('mish_favorites').split(',');
         this.nameArr = this.realArr.join(LF).trim();
         this.realArr = this.nameArr.split(LF);
-        textEl.value = this.nameArr;
+        textEl.value = this.nameArr; // The <textarea> content
+          // this.z.loli('nameArr:\n' + this.nameArr, 'color:yellow');
         let tmp = ''
         for (let i=0;i<this.realArr.length;i++) {
           tmp += LF + i;
         }
-        countEl.value = tmp.slice(1);
+        countEl.value = tmp.slice(1); // The counter column besides the <textarea>
       }
     }
-    textEl.scrollTop = textEl.scrollHeight; // next line is equivalent
+    countEl.scrollTop = 0; // scroll up
+    // textEl.scrollTop = textEl.scrollHeight; // next line is equivalent
     // textEl.scroll(0, textEl.scrollHeight); // with textEl.scroll()
     textEl.focus();
   }
@@ -72,9 +77,11 @@ export class DialogFavorites extends Component {
     let toAdd = '';
     const textEl = document.getElementById('favText');
     const countEl = document.getElementById('favCount');
+
     let marked = document.querySelectorAll('.img_mini.selected ');
     if(!marked.length || !this.z.numMarked) {
       textEl.scrollTop = textEl.scrollHeight; // scroll down
+      // textEl.scrollTop = 0; // scroll up
       textEl.focus();
       this.z.alertMess(this.intl.t('noneMarked'), 1.5);
       return
@@ -83,98 +90,54 @@ export class DialogFavorites extends Component {
       // The show image MAY be made visible AND MAY be one of the
       // marked images, thus ensure it also is marked OFF (false):
       document.getElementById('markShow').className = 'markFalseShow';
+
       for (let pic of marked) {
         this.z.markOff(pic);
-        toAdd += LF + pic.id.slice(1); // Remove the first = image name
+        let pis1 = pic.id.slice(1);
+        // Remove the leading / and compare with picFound;
+        // then if picFound, remove trailing dot + 4 random characters:
+        if (this.z.imdbDir.slice(1) === this.z.picFound)
+           pis1 = pis1.replace(/\.[^.]{4}$/, '');
+        toAdd += LF + pis1;
       }
       this.z.countNumbers();
     }
     this.nameArr = this.nameArr + toAdd;
     this.nameArr = this.nameArr.trim();
     this.realArr = this.nameArr.split(LF);
-    textEl.value = this.nameArr;
-      let tmp = ''
-      for (let i=0;i<this.realArr.length;i++) {
-        tmp += LF + i;
-      }
-    countEl.value = tmp.slice(1);
+    textEl.value = this.nameArr; // The <textarea> content
+    let tmp = ''
+    for (let i=0;i<this.realArr.length;i++) {
+      tmp += LF + i;
+    }
+    countEl.value = tmp.slice(1); // The line count column besides the <textarea>
       console.log('realArr:', this.realArr);
     this.resetArr();
   }
 
-  // removeImages = async () => {
-  //   this.z.toggleMenuImg(0);
-  //   this.items = [];
-  //   let text = window.getSelection().toString();
-  //   const textEl = document.getElementById('favText');
-  //   const countEl = document.getElementById('favCount');
-  //   this.items.push(...text.split(LF));
-  //   // If the selection is illegal¹ the items array will be empty
-  //     this.z.loli(this.items.length, 'color:red');
-  //   // (¹ must be continous in a textarea)
-  //   for (let item of this.items) {
-  //     this.realArr.forEach((str, i) => {
-  //       if (str.includes(item)) this.indices.push(i);
-  //     });
-  //   }
-  //   if (this.indices.length > 0) {
-  //     this.indices = [...new Set(this.indices)];
-  //     for (let i=0;i<this.indices.length;i++) {
-  //       this.realArr[this.indices[i]] = this.realArr[this.indices[i]] + '§';
-  //     }
-  //     this.nameArr = this.realArr.join(LF);
-  //     // textEl.value = this.realArr.map(line => `<div>${line}</div>`).join(LF);
-  //     textEl.value = this.nameArr;
-  //       console.log(text);
-  //       console.log(this.items);
-  //       console.log(this.indices)
-  //   } else {
-  //     this.resetArr();
-  //     this.z.alertMess(this.intl.t('noneMarked'), 1.5);
-  //   }
-  //   this.z.infoHeader = this.intl.t('write.chooseHeader');
-  //   let n = this.indices.length
-  //   switch(n) {
-  //     case 0: return; break;
-  //     case 1: this.z.chooseText = this.intl.t('write.chooseRemove1'); break;
-  //     case 2: this.z.chooseText = this.intl.t('write.chooseRemove2'); break;
-  //     default: this.z.chooseText = this.intl.t('write.chooseRemove', {n: n});
-  //   }
-  //   this.z.buttonNumber = 0;
-  //   // this.z.buttonNumber is set with this.z.selectChoice
-  //   // to 1 or 2 when a DialogChoose button is clicked:
-  //   await new Promise (z => setTimeout (z, 29)); // DialogFavorites
-  //   this.z.openModalDialog('dialogChoose');
-  //   while (!this.z.buttonNumber) {
-  //     await new Promise (z => setTimeout (z, 49)); // DialogFavorites
-  //   } // if another button leave and close
-  //   this.z.closeDialog('dialogChoose');
-  //   if (this.z.buttonNumber === 1) {
-  //     // Remove the marked lines from the list
-  //     for (let i=0;i<this.indices.length;i++) {
-  //       let j = this.indices[i];
-  //       this.realArr[j] = '';
-  //     }
-  //     this.nameArr = '';
-  //     for (let i=0;i<this.realArr.length;i++) {
-  //       if (this.realArr[i]) this.nameArr += this.realArr[i] + LF;
-  //     }
-  //   } else {
-  //     this.nameArr = this.nameArr.replace(/\§/g, ''); // Remove selection marks
-  //     // Remove the HTML tags from the marked lines
-  //     // for (let i=0;i<this.indices.length;i++) {
-  //     //   let j = this.indices[i];
-  //     //   this.realArr[j] = this.z.noTags(this.realArr[j]);
-  //     // this.nameArr = this.realArr.join(LF);
-  //     this.realArr = this.nameArr.split(LF);
-  //   }
-  //   this.indices = [];
-  //   this.items = [];
-  //   // textEl.innerHTML = this.realArr.map(line => `<div>${line}</div>`).join(LF);
-  //   // textEl.value = this.realArr.map(line => `${line}`).join(LF);
-  //   textEl.value = this.realArr.join(LF);
-  //   this.resetArr();
-  // }
+  showFavorites = async () => {
+    // search for the favorite image names
+    let sWhr = [false, false, false, false, true];
+    // Simultaneously, will we find duplicate names, if any?
+    // NO! WE WON'T! WHY DON'T WE FIND DUPLICATE NAMES???
+    // The function 'z.searchText' code is in '#region search/' of z.
+    let data = await this.z.searchText(this.nameArr.replace(/\n/g, ' '), false, sWhr, -1);
+    let paths = data.trim().split('\n');
+      console.log(paths);
+    // for (let i=0; i<paths.length; i++) { // forwards
+    for (let i=paths.length; i>0; i--) { // work backwards
+      let linkfrom = '../' + paths[i-1].replace(/^[^/]*\//, ''); // make relative
+      let fname = paths[i-1].replace(/^.*\/([^/]+$)/, '$1'); // clean from directories
+      // Make a four character random 'intrusion' at the end of the file name
+      fname = this.z.addRandom(fname);
+      let pifopath = this.z.imdbPath + '/' + this.z.picFound; // The path to picFound
+      let linkto = pifopath + '/' + fname; // absolute path
+      // Create a link to this image
+      let command = 'ln -sf ' + linkfrom + ' ' + linkto;
+      await this.z.execute(command);
+    }
+    await this.z.openAlbum(this.z.picFoundIndex);
+  }
 
   initLoadImages = () => { getPromiseState(this.loadImages()); } // avoid "obj" printout
   // Also set the scroll event listeners, syncroniziing line numbers with image names
@@ -187,18 +150,19 @@ export class DialogFavorites extends Component {
       const countEl = document.getElementById('favCount');
       if (textEl) {
         textEl.addEventListener('scroll', () => {
-          countEl.scrollTop = textEl.scrollTop;
+          countEl.scrollTop = textEl.scrollTop; // syncronizing 1,2
         });
         countEl.addEventListener('scroll', () => {
-          textEl.scrollTop = countEl.scrollTop;
+          textEl.scrollTop = countEl.scrollTop; // syncronizing 2,1
         });
-        textEl.value = this.nameArr;
+        textEl.value = this.nameArr; // The <textarea> content
         let tmp = ''
         for (let i=0;i<this.realArr.length;i++) {
           tmp += LF + i;
         }
-        countEl.value = tmp.slice(1);
-        textEl.scrollTop = textEl.scrollHeight; // scroll to bottom
+        countEl.value = tmp.slice(1); // The counter column besides the <textarea>
+        // textEl.scrollTop = textEl.scrollHeight; // scroll to bottom
+        countEl.scrollTop = 0; // scroll to top
       }
     } else return;
   }
@@ -214,7 +178,7 @@ export class DialogFavorites extends Component {
       <main style="padding:0.75rem 0.75rem 0.75rem 0;min-height:14rem">
 
         <div style="width:auto;height:auto;display:flex">
-          <textarea id="favCount" class="counts" name="counts" placeholder="0" rows="18" cols="4" style="border:none;background:#ccc;text-align:right;padding-right:0.35rem;width:2rem"></textarea>
+          <textarea id="favCount" class="counts" name="counts" placeholder="0" rows="18" cols="4" style="border:none;background:#ccc;text-align:right;padding-right:0.35rem;width:2rem;margin-top:-1px"></textarea>
           <textarea id="favText" class="favorites" name="favorites" placeholder="Skriv in favoriter = bildnamn" rows="18" cols="48" autofocus {{on 'change' this.resetArr}}></textarea>
           {{!-- <div id="favText" class="favorites" name="favorites" placeholder="Skriv in favoriter = bildnamn" style="height:100%;width:100%" autofocus contenteditable="true"></div> --}}
         </div>
@@ -225,11 +189,12 @@ export class DialogFavorites extends Component {
       <footer data-dialog-draggable style="display:block;text-align:center">
         {{t 'numMarked'}}: {{this.z.numMarked}}<br>
         {{!-- Here follows a DUMMY button to initiate {{on 'change' (fn this.resetArr)}} in the #favText textarea above (a click besides will anyhow trigger it)! --}}
-        <button type="button">{{t 'button.getFavorites'}}</button>
-        {{!-- <button type="button" {{on 'click' (fn this.resetArr)}}>{{t 'button.getFavorites'}}</button> --}}
+        {{!-- <button type="button">{{t 'button.getFavorites'}}</button> --}}
+        <button type="button" {{on 'click' (fn this.resetArr)}}>{{t 'button.getFavorites'}}</button>
         <button type="button" {{on 'click' (fn this.addImages)}}>{{t 'button.add'}}</button>
         {{!--  <button type="button" {{on 'click' (fn this.removeImages)}}>{{t 'button.remove'}}</button>
         <button type="button" {{on 'click' (fn this.resetArr)}}>{{t 'button.save'}}</button>&nbsp; --}}
+        <button type="button" {{on 'click' (fn this.showFavorites)}}>{{t 'button.show'}}</button>
         <button type="button" {{on 'click' (fn this.z.closeDialog 'dialogFavorites')}}>{{t 'button.close'}}</button>
       </footer>
     </dialog>

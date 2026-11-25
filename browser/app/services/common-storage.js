@@ -1175,7 +1175,7 @@ export default class CommonStorageService extends Service {
     document.getElementById('dialogTextDescription').focus();
   }
 
-  // Search album texts to find images
+  // Dialog for searching album texts to find images
   //#region doFindText
   // NOTE: There is also another DialogFind.doFindText!
   doFindText = () => {
@@ -2020,6 +2020,7 @@ export default class CommonStorageService extends Service {
   // The close function may be modified to return to original position before closing.
 
   openDialog = async (dialogId, origPos) => {
+    if (dialogId === 'dialogFavorites') this.toolsVisible = false; //close tools dialog
     let diaObj = document.getElementById(dialogId);
     if (!diaObj) return; // stop?
     await new Promise (z => setTimeout (z, 20)); // in openDialog

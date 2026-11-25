@@ -88,7 +88,7 @@ export class DialogFind extends Component {
 
   // 'doFindText' finds texts in the database (file _imdb_images.sqlite)
   // and populates the 'picFound' album with the corresponding images
-  // NOTE: There is also another z.doFindText!
+  // NOTE: There is also another z.doFindText for opening the dialog!
   doFindText = async () => {
     this.z.closeDialog('dialogFindResult'); // ...and close the result
     let sTxt = document.querySelector('textarea[name="searchtext"]').value + '\n';
@@ -253,7 +253,7 @@ export class DialogFind extends Component {
     // document.querySelector('#dialogFindResult').style.zIndex = Number(document.querySelector('#dialogFind').style.zIndex) + 1;
       // this.z.loli('Ignored: ' + this.counts[albDirs.length], 'color:lime');
       // this.z.loli('N, max: ' + this.nchk + ', ' + nLimit, 'color:lime');
-    let butt = document.querySelector('#dialogFindResult button.show');
+    let butt = document.querySelector('#dialogFindResult button.showin');
     if (this.nchk > nLimit) {
       this.z.alertMess(this.intl.t('write.maxWarning', {n: nLimit}), 6);
       butt.setAttribute('disabled', '');
@@ -291,7 +291,7 @@ export class DialogFind extends Component {
         let linkfrom = '../' + paths[i-1].replace(/^[^/]*\//, ''); // make relative
         let fname = paths[i-1].replace(/^.*\/([^/]+$)/, '$1'); // clean from directories
         // Make a four character random 'intrusion' at the end of the file name
-        fname = this.z.addRandom(fname)
+        fname = this.z.addRandom(fname);
         let linkto = pifopath + '/' + fname; // absolute path
         // Create a link to this found image
         let command = 'ln -sf ' + linkfrom + ' ' + linkto;
@@ -302,7 +302,7 @@ export class DialogFind extends Component {
     await this.z.openAlbum(this.ixFound);
   }
 
-  // openAlbumAll(i) opens the whole album 'i' (where at least one image is found)
+  // openAlbumAll(i) opens the whole album 'i' (where at least one image is a found)
   openAlbumAll = async (i) => {
     await this.z.openAlbum(i);
     // Allow for the rendering of mini images and preload of view images
@@ -440,7 +440,7 @@ export class DialogFind extends Component {
           {{/if}}
 
           <button class="show" type="button" {{on 'click' (fn this.openFound -1)}}>
-            {{t 'button.show'}} <b>{{{this.albumFound}}}</b></button>
+            {{t 'button.showin'}} <b>{{{this.albumFound}}}</b></button>
 
         </main>
         <footer data-dialog-draggable>

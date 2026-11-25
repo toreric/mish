@@ -1,7 +1,7 @@
 #!/bin/bash
-#This script is autorun by cron and should reside in the server's root catalog (w. - not ~)
+#This script is autorun by cron and should reside in the server's root catalog
 
-#BACKUP of MISH to he Koofr cloud:
+#BACKUP of MISH to the Koofr cloud:
 echo cron: MISH-BACKUP >> /var/log/mish-backup.log
 echo `date -I'seconds'` >> /var/log/mish-backup.log
 rclone copy -PvlM --exclude '**{§*/**,_mini_*,_show_*}' /media/raid1/MISH/ koofr:MISH/ --log-file /var/log/mish-backup.log
@@ -16,7 +16,7 @@ echo >> /var/log/mish-backup.log
 #!/bin/bash
 #This script is autorun by cron and should reside in the server's root catalog
 
-#BACKUP of MISH to he Koofr cloud:
+#BACKUP of MISH to the Koofr cloud:
 echo cron: MISH-BACKUP >> /var/log/mish-backup.log
 echo `date -I'seconds'` >> /var/log/mish-backup.log
 rclone copy -PvlM --exclude '**{§*/**,_mini_*,_show_*}' /media/raid1/MISH/ koofr:MISH/ --log-file /var/log/mish-backup.log

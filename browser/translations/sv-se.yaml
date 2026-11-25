@@ -184,7 +184,8 @@ button:
   rightsinfo: Rättighetsinformation
   save:      Spara
   saveclose: Spara och stäng
-  show:      Visa alla i
+  show:      Visa
+  showin:    Visa alla i
   sort:      Sortera
   upload:    Ladda upp
 

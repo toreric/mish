@@ -12,11 +12,10 @@ messcat="../server/"
 # the script is restarted after being stopped manually with ^C
 echo "Producing Mish build timestamp ..."
 clock=`date +%y%m%d-%H%M`
-echo 'Build '$clock
+echo 'Build '$clock' NodeJS '`node -v` #compare node version here with web!
 mestxt='build '$clock
 hint=' · for modern browsers only · '
 echo $mestxt$hint > ${messcat}buildstamp.txt
 echo "...done. Remember rebuild before git push!"
 date;
-node -v
 pnpm vite build --mode='production' --emptyOutDir --outDir=$prodcat --watch
