@@ -4,7 +4,7 @@ import Component from '@glimmer/component';
 import { service } from '@ember/service';
 import { cached, tracked } from '@glimmer/tracking';
 // import { action } from '@ember/object';
-import { eq } from 'ember-truth-helpers';
+import { eq, and, or, not } from 'ember-truth-helpers';
 import { fn } from '@ember/helper';
 import { on } from '@ember/modifier';
 import t from 'ember-intl/helpers/t';
@@ -245,15 +245,22 @@ class AllImages extends Component {
     // }
   }
 
-  // Returns 'none' or '' for display styling
+  // Returns 'none' or 'block' for display styling
   get ifShow() {
     return htmlSafe(this.z.displayNames);
   }
 
   // Are we within the temporary album?
   get isPicFound() {
-    if (this.z.imdbDir.slice(1) === this.z.picFound) return true; //remove /
-    else return false;
+    return this.z.imdbDir.slice(1) === this.z.picFound ? true : false; //remove the leading /
+  }
+
+  get hasInfoHeader() {
+    return this.z.infoHeader[0] === '#' ? true : false
+  }
+
+  get setInfoHeader() {
+    return this.z.infoHeader.slice(1).replace(/_/g, ' ');
   }
 
   // Get the album path to the original image
@@ -380,7 +387,7 @@ class AllImages extends Component {
       {{/if}}
 
       {{!-- The album's div with its 'random' thumnail images --}}
-      {{!-- =================================='dialogAlert'=============== --}}
+      {{!-- ================================================= --}}
       <div class="miniImgs imgs" style="display:flex;flex-wrap:wrap">
 
         {{!-- The heading of the thumbnails' presentation --}}
@@ -392,18 +399,38 @@ class AllImages extends Component {
           {{!-- If the album isn't the root album: --}}
           {{#if this.z.imdbDir}}
 
-            <p>
+           <p>
 
             {{#if this.z.numHidden}}
-              <span title-2="{{this.z.imdbRoot}}{{this.z.imdbDir}}"><b>”{{this.z.handsomize2sp this.z.imdbDirName}}”</b>
+
+              <span title-2="{{this.z.imdbRoot}}{{this.z.imdbDir}}">
+
+              {{#if (and this.isPicFound this.hasInfoHeader)}}
+                <b>{{this.setInfoHeader}}</b>
+              {{else}}
+                <b>”{{this.z.handsomize2sp this.z.imdbDirName}}”</b>
+              {{/if}}
+
               — {{this.z.numShown}}&nbsp;{{t 'shown'}},
               {{this.z.numInvisible}}&nbsp;{{t  'hidden'}}</span>
+
             {{else}}
-              <span title-2="{{this.z.imdbRoot}}{{this.z.imdbDir}}"><b>”{{this.z.handsomize2sp this.z.imdbDirName}}”</b>
+
+              <span title-2="{{this.z.imdbRoot}}{{this.z.imdbDir}}">
+
+              {{#if (and this.isPicFound this.hasInfoHeader)}}
+                <b>{{this.setInfoHeader}}</b>
+              {{else}}
+                <b>”{{this.z.handsomize2sp this.z.imdbDirName}}”</b>
+              {{/if}}
+
               — {{this.z.numShown}}&nbsp;{{t 'shown'}}</span>
+
             {{/if}}
 
-            ({{this.z.numMarked}}&nbsp;{{t 'marked'}})</p>
+            ({{this.z.numMarked}}&nbsp;{{t 'marked'}})
+
+            </p>
 
           {{!-- If the album is the root album: --}}
           {{else}} {{!-- root --}}
@@ -428,11 +455,15 @@ class AllImages extends Component {
         {{/if}}
         {{/if}}
 
-        {{!-- The div of the thumnail images --}}
+        {{!-- The album's div with the thumnail images --}}
+        {{!-- ======================================== --}}
         <div id="imgWrapper" style="display:flex;flex-wrap:wrap;
           margin:auto;padding:0;align-items:baseline;
           justify-content:center;position:relative"
         >
+          {{!-- {{#if this.z.infoHeader}}
+            <div style="width:100%"><b>{{this.z.infoHeader}}</b></div>
+          {{/if}} --}}
           {{!-- The thumnail images are displayed --}}
           <RefreshThis @for={{this.z.refreshTexts}}>
           {{#each this.z.imgItems as |item|}}
@@ -448,7 +479,7 @@ class AllImages extends Component {
                   <img src="/images/markericon.svg" draggable="false" ondragstart="return false" class="mark" title={{t 'Mark'}}>
                 </div>
 
-                {{!-- Here comes the thumbnail --}}
+                {{!-- Here comes a thumbnail --}}
                 <img src="{{item.mini}}" class="left-click" title="{{this.z.imdbRoot}}{{item.linkto}}" draggable="false" ondragstart="return false" {{on 'click' (fn this.z.showImage item.name item.show)}}>
 
               </div>
@@ -501,9 +532,13 @@ class AllImages extends Component {
       <DialogTools @toggleTools={{this.toggleTools}} />
     {{/if}}
 
-    {{!-- ================================================ --}}
     {{!-- The album's div with the slideshow image --}}
+    {{!-- ======================================== --}}
     <div class="img_show" id="d{{this.z.picName}}" draggable="false" style="display:none;margin:2rem auto 0 auto">
+
+        {{#if (and this.isPicFound this.hasInfoHeader)}}
+          <div style="width:100%"><b>{{this.setInfoHeader}}</b><br>&nbsp;</div>
+        {{/if}}
 
         {{!-- An extra slideshow wrapping div --}}
         <div id="link_show" draggable="false" ondragstart="return false" style="position:relative;user-select:none">
@@ -563,7 +598,7 @@ class AllImages extends Component {
           </div>
 
           {{#if this.isPicFound}}
-            <div style="text-align:left;margin:0.2rem 0 -0.2rem 0;line-break:anywhere" title-1={{t 'Originalexpl'}}>
+            <div style="text-align:left;margin:0.2rem 0 -0.2rem 0;line-break:anywhere;display:{{this.ifShow}}" title-1={{t 'Originalexpl'}}>
               <em style="color:#9e9;font-size:90%">{{t 'Original'}}: {{this.path2orig}}</em>
             </div>
           {{/if}}

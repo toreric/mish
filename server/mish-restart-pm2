@@ -27,7 +27,7 @@ cd /var/www/mish/ || exit 1 # Break if the directory is missing
 export NVM_DIR="$HOME/.nvm"
 [ -s "$NVM_DIR/nvm.sh" ] && \. "$NVM_DIR/nvm.sh"
 # Force the use of the specific Node version
-nvm use 22.22.0
+nvm use 24.22.3
 
 # Below, modify to reflect whether NPM or PNPM is used:
 # Pnpm has been used since 2024 or earlier
@@ -49,7 +49,8 @@ if [[ $yN == "y" || $yN == "yes" ]]; then
   # It eats up bandwidth and takes much longer.
   #rm -rf node_modules # Minimum(?) clean for npm
 
-  pnpm install # Install node_modules with PNPM, using package.json, producing the pnpm-lock.yaml file
+  # Install node_modules with PNPM, using package.json, producing the pnpm-lock.yaml file
+  pnpm install
   #npm install # Install node_modules with NPM, using package.json, producing another file
   # ... changed dec.2018 to YARN, reverted july 2019, later (2023?) changed to PNPM
   #sudo yarn  # Update node_modules using package.json

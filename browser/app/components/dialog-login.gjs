@@ -24,6 +24,7 @@ export class DialogLogin extends Component {
   }
 
   logIn = async () => {
+    document.getElementById('logInButton').focus();
     await new Promise (z => setTimeout (z, 999)); // Antihang?
     let user = document.querySelector('input.user_').value.trim();
     if (!user) user = this.z.userName; // There is always a default user name
@@ -100,7 +101,7 @@ export class DialogLogin extends Component {
    detectLogInEnter = (e) => {
     e.stopPropagation();
     if (e.code === 'Enter') { // Enter key
-      this.logIn();
+      this.logIwn();
     }
   }
 
@@ -171,7 +172,7 @@ export class DialogLogin extends Component {
         </main>
         <footer data-dialog-draggable>
           <button type="button" {{on 'click' (fn this.z.openModalDialog dialogRightsId 0)}}>{{t 'button.rights'}}</button>&nbsp;
-          <button type="submit" autofocus {{on 'click' this.logIn}}>{{t 'button.login'}}</button>&nbsp;
+          <button id="logInButton" type="submit" autofocus {{on 'click' this.logIn}}>{{t 'button.login'}}</button>&nbsp;
           <button type="button" {{on 'click' (fn this.z.closeDialog dialogLoginId)}}>{{t 'button.close'}}</button>&nbsp;
         </footer>
       </dialog>

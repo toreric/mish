@@ -295,8 +295,7 @@ class Welcome extends Component {
       }
       this.z.intlCodeCurr = lng;
       // Each language must define it's picFound name, initially.
-      // At a subsequent lnguage change, the picFound name will not change.
-      this.z.RID = Math.random().toString(36).slice(2,6);
+      // However, at a subsequent language change, the picFound name will not change.
       this.z.picFound = this.z.picFoundBaseName + '.' + this.z.RID;
 
       // Background cookie

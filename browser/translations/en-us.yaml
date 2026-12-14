@@ -166,7 +166,7 @@ button:
   dosub:     Make a new subalbum
   findIn:    Search in
   findDupNames: Find duplicate names
-  getFavorites: My favorites
+  listFavorites: List
   keywords:  Keywords
   #the initial 1 means link==true, move==false
   linkFunc:  1Link to the selected album

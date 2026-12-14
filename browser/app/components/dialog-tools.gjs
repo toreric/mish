@@ -81,10 +81,11 @@ uploadPhoto = async (file) => {
     this.tool = elRadio.id;
     if (this.tool === 'util2') this.clearInput('newAlbNam'); // Create album
     if (this.tool === 'util9') { // Manage own favorite images
-      // Wait 5 secs, then simulate click button.ok + closing this (look _here_):
+      // Wait 5 secs, then simulate click button.ok + closing this (see _here_):
       await new Promise (z => setTimeout (z, 5000)); //wait to show
-      this.z.openDialog('dialogFavorites'); //open the favorites dialog
-      // this.z.toolsVisible = false; //close that dialog (done in z)
+      // If isn't dialogTools already closed, then open the favorites dialog:
+      if (this.z.toolsVisible) this.z.openDialog('dialogFavorites');
+      // this.z.toolsVisible = false; //close dialogTools (done in z)
       this.z.displayNames = 'block'; //show image names
     }
     if (this.tool === 'util3') this.z.displayNames = 'block'; //sort by name=>show names
@@ -443,15 +444,15 @@ uploadPhoto = async (file) => {
       this.countImgs = paths.length;
       let lpath = this.z.imdbPath + '/' + this.z.picFound; // The path to picFound
       // Clean up picFound
-      await this.z.execute('rm -rf ' + lpath + '/*');
-      await this.z.execute('touch ' + lpath + '/.imdb');
+      await this.z.execute('rm -rf ' + lpath + '/*');    // Remove all files and
+      await this.z.execute('touch ' + lpath + '/.imdb'); // recreate the album indicator
       for (let i=paths.length; i>0; i--) { // work backwards
-        let linkfrom = '../' + paths[i-1].replace(/^[^/]*\//, ''); // make relative
+        let linkfrom = '../' + paths[i-1].replace(/^[^/]*\//, ''); // Make relative
         let fname = paths[i-1].replace(/^.*\/([^/]+$)/, '$1'); // clean from directories
         // Make a four character random 'intrusion' in the file name
         fname = this.z.addRandom(fname);
           // this.z.loli(fname, 'color:red');
-        let linkto = lpath + '/' + fname; // absolute path
+        let linkto = lpath + '/' + fname; // Absolute path
         // Create a link to this found image
         let command = 'ln -sf ' + linkfrom + ' ' + linkto;
           // this.z.loli(command, 'color:red');
@@ -654,7 +655,7 @@ uploadPhoto = async (file) => {
                 <label for="util32"> &nbsp;{{t 'write.tool32'}}</label>
               </span>
             </form>
-            {{!-- write.iq = inverted question mark --}}
+            {{!-- write.iq = inverted question mark, empty when not used --}}
             <b>{{t 'write.iq'}}{{t 'write.tool3'}}?</b>&nbsp;
             <button type="button" {{on 'click' (fn this.doSort)}}>{{t 'button.ok'}}</button>
 

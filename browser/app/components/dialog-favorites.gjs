@@ -38,8 +38,6 @@ export class DialogFavorites extends Component {
       if (this.nameArr) {
         this.nameArr = this.nameArr.replace(/\n\n*/g, LF).trim();
         this.realArr = this.nameArr.split(LF);
-        // if first line is header: convert blanks
-        if (this.realArr[0][0] === '#') this.realArr[0] = this.realArr[0].replace(/ /g, '_');
         let tmp = ''
         for (let i=0;i<this.realArr.length;i++) {
           this.realArr[i] = this.realArr[i].replace(/ /g, ''); // Blanks not allowed
@@ -116,26 +114,60 @@ export class DialogFavorites extends Component {
   }
 
   showFavorites = async () => {
+    let pifopath = this.z.imdbPath + '/' + this.z.picFound; // The path to picFound
+    // Clean up picFound:
+    await this.z.execute('rm -rf ' + pifopath + '/*');
+    await this.z.execute('touch ' + pifopath + '/.imdb');
+    await this.z.execute('touch ' + pifopath + '/_imdb_order.txt');
     // search for the favorite image names
     let sWhr = [false, false, false, false, true];
     // Simultaneously, will we find duplicate names, if any?
-    // NO! WE WON'T! WHY DON'T WE FIND DUPLICATE NAMES???
-    // The function 'z.searchText' code is in '#region search/' of z.
-    let data = await this.z.searchText(this.nameArr.replace(/\n/g, ' '), false, sWhr, -1);
+    // let data = await this.z.searchText(this.nameArr.replace(/\n/g, ' '), false, sWhr, -1);
+    // NO! WE WON'T! WHY DON'T WE FIND DUPLICATE NAMES? Since all was built on UNIQUE image
+    // names! It IS allowed to have equal names in different subalbums, but there is no way
+    // to distinguish their difference, but then 'showFavorites' will fail!
+
+    // if first line is header, put it into infoHeader for use in picFound:
+    if (this.realArr[0][0] === '#') this.z.infoHeader = this.realArr[0];
+
+    // Search the database (find each unique image name).
+    // Then random-rename and create links for picFound as well as build
+    // _imdb_order for picFound in the order of realArr (favorite's order),
+    // which means that even duplicates are allowed in the favorites list:
+    let data = await this.z.searchText(this.nameArr.replace(/\n/g, ' '), false, sWhr, 1);
     let paths = data.trim().split('\n');
-      console.log(paths);
-    // for (let i=0; i<paths.length; i++) { // forwards
-    for (let i=paths.length; i>0; i--) { // work backwards
-      let linkfrom = '../' + paths[i-1].replace(/^[^/]*\//, ''); // make relative
-      let fname = paths[i-1].replace(/^.*\/([^/]+$)/, '$1'); // clean from directories
-      // Make a four character random 'intrusion' at the end of the file name
-      fname = this.z.addRandom(fname);
-      let pifopath = this.z.imdbPath + '/' + this.z.picFound; // The path to picFound
-      let linkto = pifopath + '/' + fname; // absolute path
-      // Create a link to this image
-      let command = 'ln -sf ' + linkfrom + ' ' + linkto;
-      await this.z.execute(command);
+    let fnames = []; // file names
+    let inames = []; // image names
+    let linkfroms = []; // links for
+      // console.log(paths);
+    for (let i=0; i<paths.length; i++) {
+      let linkfrom = '../' + paths[i].replace(/^[^/]*\//, ''); // relative path in picFound
+      linkfroms.push(linkfrom);
+      let fname = paths[i].replace(/^.*\/([^/]+$)/, '$1'); // clean from directories
+      fnames.push(fname);
+      let iname = fname.replace(/\.[^./]*$/,''); // image name
+      inames.push(iname);
     }
+    for (let i=0; i<this.realArr.length; i++) {
+      // Make a four character random 'intrusion' at the end of the file name
+      if (this.realArr[i][0] !== '#') {
+        let k = inames.indexOf(this.realArr[i]);
+          // this.z.loli(inames);
+          // console.log(fnames)
+          // this.z.loli(this.realArr[i]);
+          // this.z.loli(k);
+        let fname = fnames[k];
+        fname = this.z.addRandom(fname);
+        let iname = fname.replace(/\.[^./]*$/, ''); // image name without .extension
+        let linkto = pifopath + '/' + fname; // absolute path to picFound
+        // Create a link to this image
+        let command = 'ln -sf ' + linkfroms[k] + ' ' + linkto;
+        await this.z.execute(command);
+        await this.z.execute('echo ' + iname + ',0,0' + ' >> ' + pifopath + '/_imdb_order.txt');
+      }
+    }
+
+    this.z.closeDialog('dialogFavorites');
     await this.z.openAlbum(this.z.picFoundIndex);
   }
 
@@ -180,7 +212,6 @@ export class DialogFavorites extends Component {
         <div style="width:auto;height:auto;display:flex">
           <textarea id="favCount" class="counts" name="counts" placeholder="0" rows="18" cols="4" style="border:none;background:#ccc;text-align:right;padding-right:0.35rem;width:2rem;margin-top:-1px"></textarea>
           <textarea id="favText" class="favorites" name="favorites" placeholder="Skriv in favoriter = bildnamn" rows="18" cols="48" autofocus {{on 'change' this.resetArr}}></textarea>
-          {{!-- <div id="favText" class="favorites" name="favorites" placeholder="Skriv in favoriter = bildnamn" style="height:100%;width:100%" autofocus contenteditable="true"></div> --}}
         </div>
 
       </main>
@@ -188,12 +219,8 @@ export class DialogFavorites extends Component {
 
       <footer data-dialog-draggable style="display:block;text-align:center">
         {{t 'numMarked'}}: {{this.z.numMarked}}<br>
-        {{!-- Here follows a DUMMY button to initiate {{on 'change' (fn this.resetArr)}} in the #favText textarea above (a click besides will anyhow trigger it)! --}}
-        {{!-- <button type="button">{{t 'button.getFavorites'}}</button> --}}
-        <button type="button" {{on 'click' (fn this.resetArr)}}>{{t 'button.getFavorites'}}</button>
+        <button type="button" {{on 'click' (fn this.resetArr)}}>{{t 'button.listFavorites'}}</button>
         <button type="button" {{on 'click' (fn this.addImages)}}>{{t 'button.add'}}</button>
-        {{!--  <button type="button" {{on 'click' (fn this.removeImages)}}>{{t 'button.remove'}}</button>
-        <button type="button" {{on 'click' (fn this.resetArr)}}>{{t 'button.save'}}</button>&nbsp; --}}
         <button type="button" {{on 'click' (fn this.showFavorites)}}>{{t 'button.show'}}</button>
         <button type="button" {{on 'click' (fn this.z.closeDialog 'dialogFavorites')}}>{{t 'button.close'}}</button>
       </footer>

@@ -95,7 +95,7 @@ missing: (falta) NOTA nunca utilizada
 Moditime: Modificada
 moveto: Mover a...
 Name: Nombre
-next: próxima
+next: siguiente
 no: ningunas
 noneMarked: <b>¡Ninguna imagen seleccionada!</b>
 notAvailable: No disponible
@@ -112,9 +112,9 @@ placelast: Colocar al final
 placeWhere: generalmente colocado al final del álbum
 plus: más
 popBlock: ¡El navegador está bloqueando las ventanas emergentes!
-previous: previa
+previous: anterior
 remove: ELIMINAR...
-return: fuera = retorno
+return: fuera = volver
 rights: derechos
 saved: G U A R D A D O
 searchedFor: Se buscó
@@ -166,7 +166,7 @@ button:
   dosub:     Crear un nuevo subálbum
   findIn:    Buscar en
   findDupNames: Buscar nombres duplicados
-  getFavorites: Mis favoritas
+  listFavorites: Listar
   keywords:  Palabras clave
   #the initial 1 means link==true, move==false
   linkFunc:  1Enlace al álbum seleccionado
@@ -297,7 +297,7 @@ filesPassed: "Número de aprobados: {n}"
 filesProceed: con los aprobados
 filesQueued: "Archivos en cola: {n}"
 foundExplain: Imágenes encontradas
-fullSize: "Nueva ventana de zoom\nCuando esté enfocado, pulse:\n+ = acercar\n– = alejar\nflecha = move\n0 = ajustar a la ventana\n1 = 100%\n2 = 200%\nClic del ratón: mostrar detalles"
+fullSize: "Nueva ventana de zoom\nCuando esté enfocado, pulse:\n+ = acercar\n– = alejar\nflecha = mover\n0 = ajustar a la ventana\n1 = 100%\n2 = 200%\nClic del ratón: mostrar detalles"
 gomini: "Retorno\n
         [Esc]"
 gonext: "Próxima\n
@@ -451,7 +451,7 @@ write:
   tool6: Actualizar datos de búsqueda
   tool61: (puede tardar unos minutos)
   tool7: Intenta buscar imágenes similares
-  tool8: Crear una lista de texto para las imágenes mostradas
+  tool8: Crear una lista de textos para las imágenes mostradas
   tool9: Gestionar propias imágenes favoritas
   tool99: ¡Aquí no hay nada que elegir!
   utilHeader: Herramientas para el álbum

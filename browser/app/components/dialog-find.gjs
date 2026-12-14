@@ -3,7 +3,7 @@
 import Component from '@glimmer/component';
 import { service } from '@ember/service';
 import { tracked } from '@glimmer/tracking';
-import { fn } from '@ember/helper';
+import { lt } from '@ember/helper';
 import { on } from '@ember/modifier';
 import t from 'ember-intl/helpers/t';
 import { htmlSafe } from '@ember/template';
@@ -49,7 +49,7 @@ export class DialogFind extends Component {
 
   @tracked countAlbs = []; // appears never used
 
-  @tracked nchk = 0;       // tot no found
+  @tracked nchk = 0;       // total number found
   @tracked keepIndex = []; // indices of subalbums where found
   @tracked inames = [];    // found image names
   @tracked counts = [];    // counts of found images/subalbum
@@ -229,7 +229,7 @@ export class DialogFind extends Component {
       this.nchk = 0;
       this.keepIndex = [];
       for (let i=0; i<albDirs.length; i++) {
-        if (this.counts [i]) {
+        if (this.counts[i]) {
           this.nchk += this.counts[i];
           this.keepIndex.push(i);
             // this.z.loli(i + ' keepIndex = ' + this.keepIndex, 'color:red');
@@ -253,12 +253,14 @@ export class DialogFind extends Component {
     // document.querySelector('#dialogFindResult').style.zIndex = Number(document.querySelector('#dialogFind').style.zIndex) + 1;
       // this.z.loli('Ignored: ' + this.counts[albDirs.length], 'color:lime');
       // this.z.loli('N, max: ' + this.nchk + ', ' + nLimit, 'color:lime');
-    let butt = document.querySelector('#dialogFindResult button.showin');
-    if (this.nchk > nLimit) {
-      this.z.alertMess(this.intl.t('write.maxWarning', {n: nLimit}), 6);
-      butt.setAttribute('disabled', '');
-    } else if (this.nchk) butt.removeAttribute('disabled');
-    if (!this.nchk) butt.setAttribute('disabled', '');
+    let butt = document.querySelector('#dialogFindResult button.show');
+    if (butt) {
+      if (this.nchk > nLimit) {
+        this.z.alertMess(this.intl.t('write.maxWarning', {n: nLimit}), 6);
+        butt.setAttribute('disabled', '');
+      } else if (this.nchk) butt.removeAttribute('disabled');
+      if (!this.nchk) butt.setAttribute('disabled', '');
+    }
 
   }
 
@@ -300,6 +302,11 @@ export class DialogFind extends Component {
     }
     this.z.closeDialog(dialogFindId);
     await this.z.openAlbum(this.ixFound);
+  }
+
+  get showButton() {
+      this.z.loli('this.keepIndex.length = ' + this.keepIndex.length);
+    return this.keepIndex.length > 1 ? true : false;
   }
 
   // openAlbumAll(i) opens the whole album 'i' (where at least one image is a found)
@@ -439,8 +446,10 @@ export class DialogFind extends Component {
             {{/each}}
           {{/if}}
 
-          <button class="show" type="button" {{on 'click' (fn this.openFound -1)}}>
-            {{t 'button.showin'}} <b>{{{this.albumFound}}}</b></button>
+          {{#if this.showButton}}
+            <button class="show" type="button" {{on 'click' (fn this.openFound -1)}}>
+              {{t 'button.showin'}} <b>{{{this.albumFound}}}</b></button>
+          {{/if}}
 
         </main>
         <footer data-dialog-draggable>

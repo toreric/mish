@@ -1,4 +1,4 @@
-#!/bin/bash
+  #!/bin/bash
 #This script is autorun by cron and should reside in the server's root catalog
 
 #BACKUP of MISH to the Koofr cloud:

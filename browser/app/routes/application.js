@@ -1,4 +1,4 @@
-//== Mish prepare locales, choose default language
+//== Mish run prepare locales, choose default language
 
 // import Route from '@ember/routing/route';
 // import { service } from '@ember/service';

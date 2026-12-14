@@ -167,7 +167,7 @@ button:
   dosub:     Gör ett nytt underalbum
   findIn:    Sök i
   findDupNames: Finn dublettnamn
-  getFavorites: Mina favoriter
+  listFavorites: Lista
   keywords:  Nyckelord
   #the initial 1 means link==true, move==false
   linkFunc:  1Länka till det valda albumet

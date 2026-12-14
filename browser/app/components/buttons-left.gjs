@@ -48,14 +48,15 @@ export class ButtonsLeft extends Component {
   toggleNameView = (e) => {
     if (e) e.stopPropagation();
       // this.z.loli(this.z.displayNames, 'color:red');
-    if (this.z.displayNames === 'none') this.z.displayNames = 'block';
-    else this.z.displayNames = 'none';
+    this.z.displayNames = this.z.displayNames === 'none' ? 'block' : 'none';
   }
 
   toggDia = () => {
     this.z.closeDialog('dialogFavorites');
     this.z.albumTools = false;
+    this.z.maxZindex();
     this.z.toolsVisible = !this.z.toolsVisible;
+    this.z.maxZindex();
   }
 
   // ButtonsLeft

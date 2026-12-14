@@ -67,14 +67,14 @@ export default class CommonStorageService extends Service {
   @tracked  imdbRoot = '';          //chosen album root directory (= collection)
   @tracked  imdbRoots = null; //[this.imdbRootsPrep]; //available album root directories
         get imdbRootsPrep() { return this.intl.t('reloadApp'); } // advice!
-  @tracked  imdbTree = null;                  //will have the 'imdbDirs' object tree
-  @tracked  infoHeader = 'Header text';       //for DialogAlert and DialogChoose
+  @tracked  imdbTree = null; //Will have the 'imdbDirs' object tree
+  @tracked  infoHeader = ''; //Header text for DialogAlert, DialogChoose & myFavorites
   @tracked  infoMessage = 'No information';   //for dialog texts (e.g. DialogAlert)
-  @tracked  intlCodeCurr = null; //this.intlCode;     // language code
-        get intlCode() { return this.intl.t('intlcode'); }
-        // The found pics temporary directory name is amended with a random 4-code at login:
-  @tracked  RID = '----';
-  @tracked  picFound = null; //this.picFoundBaseName + '.' + this.RID;
+  @tracked  intlCodeCurr = null; // language code
+        get intlCode() { return this.intl.t('intlcode'); } // language code
+        // The picFound temporary directory name is amended with RID:
+  @tracked  RID = '----'; //Random ID, 4 ascii random letterdigits, set in 'initialize'
+  @tracked  picFound = null; //in 'initialize': this.picFoundBaseName + '.' + this.RID
         get picFoundBaseName() { return this.intl.t('picfound'); }
   @tracked  picFoundIndex = -1; //set in MenuMain, the index may vary by language
   @tracked  picName = ''; //actual/current image name, when set: also set picIndex
@@ -110,7 +110,10 @@ export default class CommonStorageService extends Service {
     // idempotent: safe to call multiple times, but should be called once
     if (this.imdbRoots === null) this.imdbRoots = this.imdbRootsPrep;
     if (this.intlCodeCurr === null) this.intlCodeCurr = this.intlCode;
+    //  this.intlCodeCurr will be reset in welcome.gjs at login (this.z.intlCodeCurr)
+    this.RID = Math.random().toString(36).slice(2,6);
     if (this.picFound === null) this.picFound = this.picFoundBaseName + '.' + this.RID;
+      // this.loli(this.picFound, 'color:orange');
     if (this.userName === null) this.userName = this.defaultUserName;
   }
 
@@ -384,6 +387,20 @@ export default class CommonStorageService extends Service {
     await this.openAlbum(index);
   }
 
+  //#region maxZindex
+  maxZindex = () => {
+    let maxZ = 0;
+    document.querySelectorAll('*').forEach(el => {
+      const z = getComputedStyle(el).zIndex;
+      const n = parseInt(z, 10);
+      if (!isNaN(n) && n < 2000000000 && n > maxZ) {
+          console.log('z = ' + n, el);
+        maxZ = n;
+      }
+    });
+    return maxZ;
+  }
+
   //#region homeAlbum
   homeAlbum = async (path, picName) => { // was parAlb
       // this.loli('path:' + path + ':');
@@ -413,12 +430,13 @@ export default class CommonStorageService extends Service {
   }
 
   //#region openAlbum
-  openAlbum = async (i) => { // parameter may be text, e.g. '0' or '12'
+  //The album number may be text, e.g. 0, '12' or z.picFoundIndex
+  openAlbum = async (i) => {
     // Display the spinner
     document.querySelector('img.spinner').style.display = '';
     this.picName = '';
     this.picIndex = -1;
-    // Close dialogs without reuse potential:
+    // Close dialogs without potential to be further useful:
     // this.closeDialog('dialogAlert');
     this.closeDialog('dialogChoose');
     this.closeDialog('dialogInfo');
@@ -434,7 +452,7 @@ export default class CommonStorageService extends Service {
     document.querySelector('#smallButtons').style.display = '';
     document.querySelector('#upperButtons').style.display = '';
     document.querySelector('.albumsHdr').style.display = '';
-    // Set marked zero
+    // Set number marked to zero
     this.numMarked = 0;
 
     i = Number(i); // important!
@@ -529,7 +547,7 @@ export default class CommonStorageService extends Service {
       this.loli('opened album ' + i + ' ' + a, 'color:lightgreen' );
     }
     document.querySelector('img.spinner').style.display = 'none';
-
+      // this.loli(this.picFound, 'color:red');
     // Restart the spinner if another login has been initiated
     // HOW TO KNOW if another login has been initiated?
     // SOLUTION (indirect): See getAlbumDirs in this file. It will
@@ -1799,15 +1817,6 @@ export default class CommonStorageService extends Service {
     document.getElementById('go_back').click(); // close show, perhaps unneccessary
     let AO, andor = '';
     if (and) {AO = ' AND '} else {AO = ' OR '};
-    if (sTxt === "") {sTxt = undefined;}
-    let cmt = '';
-    // The first line may be a comment, to ignore in searh:
-    if (sTxt.slice (0, 1) === '#') {
-      let cmtEnd = sTxt.indexOf('\n');
-      cmt = sTxt.slice(1, cmtEnd); // comment line, may be used as header
-      sTxt = sTxt.slice(cmtEnd + 1);
-        // this.loli(cmt, 'color:yellow');
-    }
     let txt = sTxt.trim();
     let str = '';
     let arr = [];
@@ -1836,9 +1845,9 @@ export default class CommonStorageService extends Service {
         if (i > 0) {andor = AO}
         str += andor + "txtstr LIKE " + arr[i].trim ();
       }
-        // // A double printout clarifies the %-autosubstitution by console.log
-        // // which occurs when '%' is followed by an item having one of the
-        // // letters 'sdifoc' as its first!
+        // A double printout clarifies the %-autosubstitution by console.log
+        // which occurs when '%' is followed by an item having one of the
+        // letters 'sdifoc' as its first (impying formatting?)!
         // this.loli(str, 'color:orange  ');
         // this.loli(str.replace(/%/g, '*'), 'color:yellow');
 

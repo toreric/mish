@@ -119,20 +119,8 @@ export class DialogText extends Component {
   //   document.getElementById('dialogTextDescription').focus();
   // }
 
-  // Detect closing click outside a dialog-draggable modal dialog (Firefox only)
-  detectClickOutside = (e) => {
-    e.stopPropagation();
-    if (e) return; // even Firefox initiates som complications ...
-    if (!navigator.userAgent.includes("Firefox")) return; // Only Firefox can do this
-    let tgt = e.target.id;
-    if (tgt === dialogTextId || tgt === dialogTextNotesId || tgt === dialogTextKeywordsId) {
-      // Outside a modal dialog, else not!
-      this.z.closeDialog(tgt);
-    }
-  }
-
   <template>
-    <div style="display:flex" {{on 'keydown' this.detectEscClose}} {{on 'click' this.detectClickOutside}}>
+    <div style="display:flex" {{on 'keydown' this.detectEscClose}}>
 
       <dialog id="dialogText" style="width:min(calc(100vw - 1rem),700px)">
         <header data-dialog-draggable >
