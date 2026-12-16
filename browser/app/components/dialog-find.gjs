@@ -90,6 +90,7 @@ export class DialogFind extends Component {
   // and populates the 'picFound' album with the corresponding images
   // NOTE: There is also another z.doFindText for opening the dialog!
   doFindText = async () => {
+    this.z.infoHeader = ''; // Reset, may be recently used and left in dialog-favorites.gjs
     this.z.closeDialog('dialogFindResult'); // ...and close the result
     let sTxt = document.querySelector('textarea[name="searchtext"]').value + '\n';
     let and = document.querySelectorAll('.orAnd input[type="radio"]')[0].checked;
@@ -123,11 +124,6 @@ export class DialogFind extends Component {
       // console.log('from z.searchText, data =', data)
     // Hide the spinner
     document.querySelector('img.spinner').style.display = 'none';
-    if (!data) {
-      this.z.alertMess(this.intl.t('write.noneFound'), 6);
-      document.querySelector('#dialogFind textarea').focus();
-      return '';
-    }
 
     this.commands = []; // Commands to create links in picFound
     let paths = []; // The found paths
@@ -209,7 +205,7 @@ export class DialogFind extends Component {
           } else if (n1.length > 0) {
             paths [i] += '<span style="color:#000"> —&nbsp;visningsrättighet&nbsp;saknas</span>';
           }
-          albs.push (paths [i]); // ..while all are shown
+          albs.push (paths[i]); // ..while all are shown
         } else filesFound++;
       }
       // 'nameOrder' will be the 'sortOrder' for 'picFound':
@@ -225,7 +221,6 @@ export class DialogFind extends Component {
       this.countAlbs = [];
       let keepOld = false;
 
-      this.keepIndex = null;
       this.nchk = 0;
       this.keepIndex = [];
       for (let i=0; i<albDirs.length; i++) {
@@ -314,14 +309,27 @@ export class DialogFind extends Component {
     await this.z.openAlbum(i);
     // Allow for the rendering of mini images and preload of view images
     let size = this.z.albumAllImg(i);
-    await new Promise (z => setTimeout (z, size*120 + 100));
+    // await new Promise (z => setTimeout (z, size*120 + 100));
+    // Prepare for mark with borders in this album
+    let sWhr = [false, false, false, false, true];
+    let data = await this.z.searchText(this.inames[i], false, sWhr, -1);
+    let paths = data.trim ().split ('\n');
+    //// Mark with borders all found images in this album
+    this.z.resetBorders();
+    for (let j=0; j<paths.length; j++) {
+      let fname = paths[j].replace(/^.*\/([^/]+$)/, '$1'); // clean from directories
+      fname = fname.replace(/\.[^.]*$/, ''); // remove fle type
+        this.z.loli('fname: ' + fname, 'color:red');
+      this.z.markBorders(fname);
+      document.querySelector('img.spinner').style.display = 'none';
+    }
   }
 
   // DialogFind
   <template>
     <div style="display:flex">
 
-      <dialog id="dialogFind" style="width:min(calc(100vw - 1rem),670px);z-index:14;transform:none" {{on 'keydown' this.detectEscClose}}>
+      <dialog id="dialogFind" style="width:min(calc(100vw - 1rem),670px);z-index:18;transform:none" {{on 'keydown' this.detectEscClose}}>
         <header data-dialog-draggable >
           <p>&nbsp;</p>
           <p><b>{{t 'dialog.find.header'}}</b> <span style="color:#080">
@@ -381,7 +389,7 @@ export class DialogFind extends Component {
         </footer>
       </dialog>
 
-      <dialog id="dialogFindHelp" style="width:min(calc(100vw - 2rem),450px)">
+      <dialog id="dialogFindHelp" style="width:min(calc(100vw - 2rem),450px);z-index:18+">
         <header data-dialog-draggable>
           <p>&nbsp;</p>
           <p>{{t 'write.findHelpHeader'}} <span style="color:#080">{{t 'write.findHelpHeader1'}}</span></p>
@@ -415,7 +423,7 @@ export class DialogFind extends Component {
         </footer>
       </dialog>
 
-      <dialog id="dialogFindResult" style="max-width:calc(100vw - 2rem);z-index:13">
+      <dialog id="dialogFindResult" style="max-width:calc(100vw - 2rem);z-index:18">
         <header data-dialog-draggable>
           <p>&nbsp;</p>
           <p>{{{t 'write.findResultHeader' n=this.nchk c=this.z.imdbRoot}}}</p>

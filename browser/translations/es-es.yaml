@@ -17,7 +17,7 @@ needaroot: ¡Primero selecciona la colección de álbumes!
 nimages: número de imágenes
 nlinked: más el número de imágenes enlazadas
 nsubalbums: número de subálbumes
-anyhidden: visible debido a los derechos de usuario/a
+anyhidden: visible debido a los derechos de usuario
 
 # Appendix to the the 'dialog.rights' (allowances)
 allowed:      Autorizado a
@@ -175,7 +175,7 @@ button:
   #the initial 0 means link==false, move==true
   moveFunc:  0Transferir al álbum seleccionado
   notes:     Notas
-  optchuser: "Acerca\xa0de\xa0los\xa0derechos\nCambiar\xa0de\xa0usuario/a"
+  optchuser: "Acerca\xa0de\xa0los\xa0derechos\nCambiar\xa0de\xa0usuario"
   remove:    Eliminar
   restart:   "Recarga el navegador\n
              haciendo clic aquí"
@@ -194,7 +194,7 @@ buttons:
 
     find: "Buscar\xa0en\xa0subtítulos\ny\xa0más\xa0[F]"
 
-    help: "Guía\xa0del\nusuario/a\xa0[F1]"
+    help: "Guía\xa0del\nusuario\xa0[F1]"
 
     reload: "Recargar\xa0álbum\xa0(descartar\ncambios\xa0no\xa0guardados)"
 
@@ -213,7 +213,7 @@ dialog:
     header: Busca imágenes en la colección de álbumes
     nolinks: (no enlazadas)
   help:
-    header: Guía del usuario/a
+    header: Guía del usuario
     header1: (principalmente para ordenadores con teclado y ratón o panel táctil)
     imgdef0: Una imagen
     imgdef1: en un álbum es o bien una
@@ -236,7 +236,7 @@ dialog:
     mmenu: "Menú principal: Vista general del álbum (mapa del sitio), seleccione el álbum que desea mostrar"
     tools: Herramientas para la colección de álbumes
     find:  Busca imágenes en la colección de álbumes mediante una búsqueda de texto
-    qmark: Mostrar/ocultar esta guía del usuario/a
+    qmark: Mostrar/ocultar esta guía del usuario
     rload: Recarga el álbum y restaura los cambios no guardados (botón de ’deshacer’, aunque no se refiere a cambios de texto, imágenes borradas, etc.)¹ ²
     names: Mostrar/ocultar nombre de la imagen (nombre del archivo sin la extensión)
     hide:  Mostrar/ocultar ’imágenes escondidas’ (ocultas con el menú de miniaturas)
@@ -246,7 +246,7 @@ dialog:
     note2: ² Restaurar también puede, en ocasiones, mejorar la visualización de imágenes incompletas
     advice: "<b>Otros botones</b>: ¡Explora por tu cuenta! Y utiliza la <b>tecla Esc</b> (consulta más abajo)"
     keyb: Teclado
-    F1:   muestra esta guía del usuario/a &ndash; la tecla Esc la cierra
+    F1:   muestra esta guía del usuario &ndash; la tecla Esc la cierra
     hilo: aumenta y reduce la escala de la imagen
     zero: (cero) restablece (⌘ con teclado Mac)
     F11:  inicia o finaliza la visualización a pantalla completa
@@ -259,16 +259,16 @@ dialog:
     filename: Nombre del archivo
     header: Información sobre la imagen original
   login:
-    header:   Inicio de sesión y derechos de usuario/a
-    user:     Usuario/a
+    header:   Inicio de sesión y derechos de usuario
+    user:     Usuario
     name:     Nombre
     password: Contraseña
     text1: Ahora has iniciado sesión como
     text2: Si tienes motivos para cambiar, hazlo aquí
-    text3: nombres de usuario/a sin contraseña
-    error: Nombre de usuario/a o contraseña incorrecto, ¡intentar otra vez!
+    text3: nombres de usuario sin contraseña
+    error: Nombre de usuario o contraseña incorrecto, ¡intentar otra vez!
   rights:
-    header: Lista de derechos del usuario/a y su significado, junto con los términos legales de uso en la parte inferior
+    header: Lista de derechos del usuario y su significado, junto con los términos legales de uso en la parte inferior
     text0: "Los derechos actuales aparecen marcados junto a la columna de números:"
     text1: Se le permite ver y conservar las imágenes para su uso personal, pero no distribuirlas. Tampoco podrá
     text2: utilizarlos con fines comerciales o lucrativos. Usted se compromete a respetar la legislación vigente en
@@ -314,7 +314,7 @@ imageLast:  última imagen
 imageNumber: número de imagen {n}
 imageMenu: "Menú\nde imagen"
 infoHeader: Información
-loggedIn: Usuario/a
+loggedIn: Usuario
 nameError: Error de nombre
 navHelp: "Opciones para\ncambiar la imagen.\nPara obtener más\nayuda: ¡Presione F1!"
 maxfor: máximo para
@@ -432,7 +432,7 @@ write:
   searchTerms: Escribe los términos de búsqueda separados por espacios, no importa si son mayúsculas o minúsculas, ni tampoco diacríticos excepto üåäö (elija a continuación en qué textos buscar)
   set0: Seleccionar configuración
   setBeep: Sonar por clics del ratón (temporalmente)
-  setLogin: Empieza siempre cambiando de usuario/a
+  setLogin: Empieza siempre cambiando de usuario
   setPoop: Mostrar clics del ratón (temporalmente)
   setEraseOriginal: Erase original with link (WARNING!)
   tmpAlb: Álbum para uso temporal

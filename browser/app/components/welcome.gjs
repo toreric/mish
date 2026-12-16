@@ -350,6 +350,28 @@ class Welcome extends Component {
   mainHome = () => {
     return he.decode(this.intl.t('homemain')); // allows &nbsp;
   }
+
+  toggleBackg = () => {
+    if (this.z.bkgrColor === '#cbcbcb') {
+      this.z.bkgrColor = '#111';
+      this.z.textColor = '#fff';
+      this.z.subColor = '#aef';
+      this.z.setCookie('mish_bkgr', 'dark');
+      document.querySelector('#dark_light').classList.remove('darkbkg');
+      this.z.loli('set dark background');
+    } else {
+      this.z.bkgrColor = '#cbcbcb';
+      this.z.textColor = '#111';
+      this.z.subColor = '#146';
+      this.z.setCookie('mish_bkgr', 'light');
+      document.querySelector('#dark_light').classList.add('darkbkg');
+      this.z.loli('set light background');
+    }
+    document.querySelector('body').style.background = this.z.bkgrColor;
+    document.querySelector('body').style.color = this.z.textColor;
+  }
+
+
 }
 
 export default class extends Welcome {
@@ -368,7 +390,7 @@ export default class extends Welcome {
         <span>
           <Language />
 
-          <button id="dark_light" style="line-height:0.65rem;margin-left:0.1rem" type="button" title-2="{{t 'button.backgtitle'}}: {{t 'dark'}}/{{t 'light'}}" {{on 'click' (fn this.z.toggleBackg)}}>&nbsp;</button>
+          <button id="dark_light" style="line-height:0.65rem;margin-left:0.1rem" type="button" title-2="{{t 'button.backgtitle'}}: {{t 'dark'}}/{{t 'light'}}" {{on 'click' (fn this.toggleBackg)}}>&nbsp;</button>
 
           <b style="font-size:106%;margin-top:0.35rem;display:inline-block">
             {{t "header"}}
@@ -565,8 +587,6 @@ export class DialogSettings extends Component {
         <div style="padding:0.5rem 0;line-height:1.4rem">
 
           {{t 'write.set0'}}:<br>
-          {{!-- <button id="dark_light" style="line-height:0.65rem;margin-right:-0.25rem;" type="button" {{on 'click' (fn this.z.toggleBackg)}}>&nbsp;</button>
-          <label for="dark_light">{{t 'button.backgtitle'}}: {{t 'dark'}}/{{t 'light'}}</label><br> --}}
           <div class="glue" style="margin-top:0.5rem">
             <input id="setPoop" name="settings" type="checkbox" {{on 'click' this.detectCheckbox}}>
             <label for="setPoop"> &nbsp;{{t 'write.setPoop'}}</label>

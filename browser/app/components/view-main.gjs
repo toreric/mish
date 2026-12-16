@@ -245,11 +245,6 @@ class AllImages extends Component {
     // }
   }
 
-  // Returns 'none' or 'block' for display styling
-  get ifShow() {
-    return htmlSafe(this.z.displayNames);
-  }
-
   // Are we within the temporary album?
   get isPicFound() {
     return this.z.imdbDir.slice(1) === this.z.picFound ? true : false; //remove the leading /
@@ -265,6 +260,7 @@ class AllImages extends Component {
 
   // Get the album path to the original image
   // from z.allFiles used by z.picIndex()
+  // (for the picFound album only)
   path2orig = () => {
     let a = '';
     let i = this.z.picIndex;
@@ -461,9 +457,6 @@ class AllImages extends Component {
           margin:auto;padding:0;align-items:baseline;
           justify-content:center;position:relative"
         >
-          {{!-- {{#if this.z.infoHeader}}
-            <div style="width:100%"><b>{{this.z.infoHeader}}</b></div>
-          {{/if}} --}}
           {{!-- The thumnail images are displayed --}}
           <RefreshThis @for={{this.z.refreshTexts}}>
           {{#each this.z.imgItems as |item|}}
@@ -486,7 +479,7 @@ class AllImages extends Component {
               <div {{on 'click' this.ediText}}>
 
                 {{!-- This is the image name, should be unique --}}
-                <div class="img_name" style="padding-right:0.7rem;display:{{this.ifShow}}">
+                <div class="img_name" style="padding-right:0.7rem;display:{{this.z.displayNames}}">
                   {{item.name}}
                 </div>
 
@@ -582,8 +575,8 @@ class AllImages extends Component {
         <RefreshThis @for={{this.z.refreshTexts}}>
         <div id="link_texts" class="" draggable="false" ondragstart="return false" {{on 'click' this.ediText}}>
 
-          {{!-- 'picName' should be unique; 'displayNames' is 'none' or '' --}}
-          <div class="img_name" style="display:{{this.ifShow}}" draggable="false" ondragstart="return false" title="">
+          {{!-- 'picName' should be unique; 'displayNames' is 'none' or 'block' --}}
+          <div class="img_name" style="display:{{this.z.displayNames}}" draggable="false" ondragstart="return false" title="">
             {{this.z.picName}}
           </div>
 
@@ -598,7 +591,7 @@ class AllImages extends Component {
           </div>
 
           {{#if this.isPicFound}}
-            <div style="text-align:left;margin:0.2rem 0 -0.2rem 0;line-break:anywhere;display:{{this.ifShow}}" title-1={{t 'Originalexpl'}}>
+            <div style="text-align:left;margin:0.2rem 0 -0.2rem 0;line-break:anywhere;display:{{this.z.displayNames}}" title-1={{t 'Originalexpl'}}>
               <em style="color:#9e9;font-size:90%">{{t 'Original'}}: {{this.path2orig}}</em>
             </div>
           {{/if}}

@@ -202,6 +202,14 @@ export class ButtonsRight extends Component {
     else speedBase.checked = true;
   }
 
+  toggleText = () => {
+    if (document.getElementById('link_texts').style.display === 'none') {
+      document.getElementById('link_texts').style.display = '';
+      this.z.displayNames = this.z.displayNames === 'block' ? 'none' : 'block';
+    }
+    else document.getElementById('link_texts').style.display ='none';
+  }
+
   // ButtonsRight
   <template>
 
@@ -217,7 +225,7 @@ export class ButtonsRight extends Component {
       <a class="nav_" id="go_back" title-3="{{t 'gomini'}}" draggable="false" ondragstart="return false" {{on 'click' (fn this.z.showImage '§close§')}}> </a> &nbsp;<br>
 
       {{!-- HIDE or SHOW caption texts --}}
-      <a class="nav_" id="togg_text" title-3="{{t 'toggtext'}}" draggable="false" ondragstart="return false" {{on 'click' (fn this.z.toggleText)}}> </a> &nbsp;<br>
+      <a class="nav_" id="togg_text" title-3="{{t 'toggtext'}}" draggable="false" ondragstart="return false" {{on 'click' (fn this.toggleText)}}> </a> &nbsp;<br>
 
       {{!-- NAVIGATION question mark --}}
       <a class="nav_ qnav_" title-3={{t 'navHelp'}} draggable="false" {{on 'click' (fn this.toggleNavInfo)}}>?</a> &nbsp;<br>

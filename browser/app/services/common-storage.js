@@ -208,6 +208,15 @@ export default class CommonStorageService extends Service {
     `textEdit:     ${this.intl.t('textEdit')}`
   ];}
 
+  // // Returns 'none' or 'block' for display styling of the 'show image'
+  // get ifShow() {
+  //   if (document.getElementById('link_texts').style.display === '') {
+  //     this.displayNames = this.displayNames === 'block' ? 'none' : 'block';
+  //     this.loli('view-main.gjs: ifShow = ' + this.displayNames,'color:red');
+  //   }
+  //   return htmlSafe(this.displayNames);
+  // }
+
   allowFunc = () => { // Called from Welcome and dialogLogin after login
     let allow = this.allow;
     let allowance = this.allowance;
@@ -393,8 +402,8 @@ export default class CommonStorageService extends Service {
     document.querySelectorAll('*').forEach(el => {
       const z = getComputedStyle(el).zIndex;
       const n = parseInt(z, 10);
-      if (!isNaN(n) && n < 2000000000 && n > maxZ) {
-          console.log('z = ' + n, el);
+      if (!isNaN(n) && n < 3000000000 && n > maxZ) {
+          console.log('z = ' + n, el.id);
         maxZ = n;
       }
     });
@@ -733,37 +742,26 @@ export default class CommonStorageService extends Service {
     // this.loli(this.imdbDirs);
   }
 
-  //#region toggleText
-  toggleText = () => {
-    if (document.getElementById('link_texts').style.display === 'none') document.getElementById('link_texts').style.display ='';
-    else document.getElementById('link_texts').style.display ='none';
-
-    if (document.getElementById('link_texts').style.display === '') {
-      if (document.querySelector('#link_texts .img_name').style.display === 'none') document.querySelector('#link_texts .img_name').style.display ='block';
-      else document.querySelector('#link_texts .img_name').style.display ='none';
-    }
-  }
-
   //#region toggleBackg
-  toggleBackg = () => {
-    if (this.bkgrColor === '#cbcbcb') {
-      this.bkgrColor = '#111';
-      this.textColor = '#fff';
-      this.subColor = '#aef';
-      this.setCookie('mish_bkgr', 'dark');
-      document.querySelector('#dark_light').classList.remove('darkbkg');
-      this.loli('set dark background');
-    } else {
-      this.bkgrColor = '#cbcbcb';
-      this.textColor = '#111';
-      this.subColor = '#146';
-      this.setCookie('mish_bkgr', 'light');
-      document.querySelector('#dark_light').classList.add('darkbkg');
-      this.loli('set light background');
-    }
-    document.querySelector('body').style.background = this.bkgrColor;
-    document.querySelector('body').style.color = this.textColor;
-  }
+  // toggleBackg = () => {
+  //   if (this.bkgrColor === '#cbcbcb') {
+  //     this.bkgrColor = '#111';
+  //     this.textColor = '#fff';
+  //     this.subColor = '#aef';
+  //     this.setCookie('mish_bkgr', 'dark');
+  //     document.querySelector('#dark_light').classList.remove('darkbkg');
+  //     this.loli('set dark background');
+  //   } else {
+  //     this.bkgrColor = '#cbcbcb';
+  //     this.textColor = '#111';
+  //     this.subColor = '#146';
+  //     this.setCookie('mish_bkgr', 'light');
+  //     document.querySelector('#dark_light').classList.add('darkbkg');
+  //     this.loli('set light background');
+  //   }
+  //   document.querySelector('body').style.background = this.bkgrColor;
+  //   document.querySelector('body').style.color = this.textColor;
+  // }
 
   //#region loli
   loli = (text, style) => { // loli = log list with user name
