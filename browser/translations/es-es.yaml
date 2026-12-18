@@ -223,14 +223,14 @@ dialog:
     login0: Al iniciar sesión como guest
     login1: tendrás derechos limitados (ocultar, seleccionar y mover miniaturas mediante arrastrar y soltar; ir a la imagen original). Puedes obtener más derechos con un inicio de sesión personal (por ejemplo, realizar y guardar cambios en los pies de foto). El inicio de sesión personal solo puede obtenerse a través de un administrador del sistema
     ihrcm0: Cada imagen tiene un menú
-    ihrcm1: ( <b>⡇</b>) con comandos/funciones
+    ihrcm1: (⡇en las imagenes miniaturas) con comandos/funciones
     ctrlclick:  Ctrl + clic (⌘ + clic)
-    ihrcm2: una imagen también muestra el menú (⌘ en teclados Mac)
+    ihrcm2: una imagen también muestra el menú (⌘ con otros teclados)
     mark0:  "<b>Seleccione una imagen</b> en la esquina superior derecha, o:"
     shift0: Mayús + clic
     shift1: una imagen lo selecciona o deselecciona
     green0: Una imagen con un borde inferior verde
-    green1: está enlazada desde otro álbum; el menú de miniaturas contiene un enlace a la imagen original
+    green1: está enlazada desde otro álbum; puedes acceder al álbum original a través del menú ( ⡇) de la miniatura
     flebu: Los botones de la izquierda
     wviva: cuáles son visibles varía
     mmenu: "Menú principal: Vista general del álbum (mapa del sitio), seleccione el álbum que desea mostrar"
@@ -248,7 +248,7 @@ dialog:
     keyb: Teclado
     F1:   muestra esta guía del usuario &ndash; la tecla Esc la cierra
     hilo: aumenta y reduce la escala de la imagen
-    zero: (cero) restablece (⌘ con teclado Mac)
+    zero: (cero) restablece (⌘ con otros teclados)
     F11:  inicia o finaliza la visualización a pantalla completa
     right: Las teclas de <b>flecha derecha</b> o <b>flecha izquierda</b> permiten avanzar o retroceder de imagen
     A:    La tecla <b>A</b> inicia el cambio automático de imágenes; la tecla Esc lo cancela

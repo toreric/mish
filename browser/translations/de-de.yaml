@@ -222,14 +222,14 @@ dialog:
     login0: Wer als Gast-Benutzer⋅in (gast) angemeldet ist
     login1: hat nur beschränkte Rechte (Vorschaubilder verstecken, markieren und mit drag & drop bewegen; zum Originalbild gehen). Nach persönlichem Login (Anmeldung) erfolgen weitere Rechte (z.B. Bildunterschriften ändern und speichern). Nur Systemadministrierende können ein persönliches Login bereitstellen
     ihrcm0: Jedes Bild hat ein Menü
-    ihrcm1: ( <b>⡇</b>) mit Befehlen/Funktionen
+    ihrcm1: (⡇in den Miniaturbildern) mit Befehlen/Funktionen
     ctrlclick: Ctrl + klicken (⌘ + klicken)
-    ihrcm2: einem Bild öffnet es auch (⌘ mit Mac-Tastatur)
+    ihrcm2: einem Bild öffnet es auch (⌘ mit einige andere Tastaturen)
     mark0:  "<b>Ein Bild auswählen</b> in der oberen rechten Ecke, oder:"
     shift0: Shift + klicken
     shift1: auf einem Bild macht markieren/ausmarkieren
     green0: Ein Bild mit einem grünen unteren Rand
-    green1: ist aus einem anderen Album verlinkt – das Miniaturbildmenü enthält einen Link zum Originalbild
+    green1: ist aus einem anderen Album verlinkt – navigieren über das Menü ( ⡇) der Miniaturbild zum ursprünglichen Album
     flebu: Die linke Schaltflächen
     wviva: welche sichtbar sind, variiert
     mmenu: "Hauptmenü: Albenübersicht (site map), Album zu anzeigen wählen"
@@ -247,7 +247,7 @@ dialog:
     keyb: Tastatur
     F1:   öffnet dieses Benutzerhandbuch &ndash; die Esc-Taste schließt es
     hilo: erhöht oder verringert die Bildskalierung
-    zero: (null) setzt es zurück (⌘ mit Mac-Tastatur)
+    zero: (null) setzt es zurück (⌘ mit einige andere Tastaturen)
     F11:  Vollbildanzeige wird gestartet bzw. gestoppt
     right: <b>Rechtspfeil</b>- oder <b>Linkspfeiltaste</b> schaltet das Bild vorwärts oder rückwärts
     A:    Die <b>A</b>-Taste startet den automatischen Bildwechsel &ndash; die Esc-Taste bricht ab

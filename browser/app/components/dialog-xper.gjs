@@ -86,11 +86,6 @@ export class DialogXper extends Component {
         </button>
         <br>* shown in the browser console
 
-        {{!-- <br>
-        <button type="button" {{on 'click' (fn this.z.openModalDialog 'chooseAlbum')}}>
-          chooseAlbum
-        </button> --}}
-
         <div>
           <div title-1="The CSS-generated ”title-1” is shown here">
           <br>
@@ -99,6 +94,10 @@ export class DialogXper extends Component {
           <br>
           <div title-2="The CSS-generated ”title-2” is shown here">
             For display of CSS: title-2
+          </div>
+          <br> <br>
+          <div title-3="The CSS-generated ”title-3” is shown here">
+            For display of CSS: title-3
           </div>
         </div>
         <br>

@@ -51,13 +51,13 @@ export class ButtonsLeft extends Component {
     this.z.displayNames = this.z.displayNames === 'none' ? 'block' : 'none';
   }
 
-  toggDia = () => {
+  toggDia = async () => {
     this.z.closeDialog('dialogFavorites');
     this.z.albumTools = false;
-    this.z.maxZindex();
     this.z.toolsVisible = !this.z.toolsVisible;
-    this.z.maxZindex();
-  }
+    await new Promise (z => setTimeout (z, 10000));
+    console.log('max = ' + this.z.maxZindex());
+ }
 
   // ButtonsLeft
   <template>

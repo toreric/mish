@@ -223,14 +223,14 @@ dialog:
     login0: When logged in as guest
     login1: you will have limited rights (hide, select, and move thumbnails by drag'n-drop; go to original image). You can get more rights with a personal login (for example, make and save caption changes). A personal login can only be obtained from a system administrator
     ihrcm0: Each image has a menu
-    ihrcm1: ( <b>⡇</b>) with commands/functions
+    ihrcm1: (⡇in the thumbnails) with commands/functions
     ctrlclick:  Ctrl + click (⌘ + click)
-    ihrcm2: an image also shows the menu (⌘ with Mac keyboard)
+    ihrcm2: an image also shows the menu (⌘ with some other keyboards)
     mark0:  "<b>Select an image</b> in the upper right corner, or:"
     shift0: Shift + click
     shift1: an image selects/deselects it
     green0: An image with a green bottom border
-    green1: is linked from another album – the thumbnail menu has a link to the original image
+    green1: is linked from another album – you can navigate to the original album via the thumbnail's menu ( ⡇)
     flebu: The left hand buttons
     wviva: which ones visible varies
     mmenu: "Main menu: Album overview (site map), choose album to show"
@@ -248,7 +248,7 @@ dialog:
     keyb: Keyboard
     F1:   shows this user guide &ndash; the Esc key closes it
     hilo: increases and decreases the image scaling
-    zero: (zero) resets (⌘ with Mac keyboard)
+    zero: (zero) resets (⌘ with some other keyboards)
     F11:  starts or ends full screen display
     right: <b>Right arrow</b> or <b>Left arrow key</b> switches image forwards or backwards
     A:    The <b>A</b> key starts automatic image switching &ndash; the Esc key cancels

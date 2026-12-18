@@ -402,8 +402,8 @@ export default class CommonStorageService extends Service {
     document.querySelectorAll('*').forEach(el => {
       const z = getComputedStyle(el).zIndex;
       const n = parseInt(z, 10);
-      if (!isNaN(n) && n < 3000000000 && n > maxZ) {
-          console.log('z = ' + n, el.id);
+      if (!isNaN(n) && n < 2000000000 && n > maxZ) {
+          console.log('z = ' + n, el.id +'.' + el.classList);
         maxZ = n;
       }
     });
