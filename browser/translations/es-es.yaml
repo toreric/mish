@@ -13,11 +13,11 @@ tmpalbum0: ...y un .id aleatorio al final
 tmpalbum1: Con
 tmpalbum2: "primero:"
 tmpalbum3: Álbum temporal para mostrar imágenes encontradas
-needaroot: ¡Primero selecciona la colección de álbumes!
+needaroot: ¡Primero seleccionar la colección de álbumes!
 nimages: número de imágenes
 nlinked: más el número de imágenes enlazadas
 nsubalbums: número de subálbumes
-anyhidden: visible debido a los derechos de usuario
+anyhidden: visible debido a los permisos de usuario
 
 # Appendix to the the 'dialog.rights' (allowances)
 allowed:      Autorizado a
@@ -115,7 +115,7 @@ popBlock: ¡El navegador está bloqueando las ventanas emergentes!
 previous: anterior
 remove: ELIMINAR...
 return: fuera = volver
-rights: derechos
+rights: permisos
 saved: G U A R D A D O
 searchedFor: Se buscó
 searchHelp: Ayuda de búsqueda
@@ -175,12 +175,12 @@ button:
   #the initial 0 means link==false, move==true
   moveFunc:  0Transferir al álbum seleccionado
   notes:     Notas
-  optchuser: "Acerca\xa0de\xa0los\xa0derechos\nCambiar\xa0de\xa0usuario"
+  optchuser: "Información\xa0sobre\xa0permisos\nCambiar\xa0de\xa0usuario"
   remove:    Eliminar
   restart:   "Recarga el navegador\n
              haciendo clic aquí"
-  rights:    Sobre derechos
-  rightsinfo: Información de derechos
+  rights:    Sobre permisos
+  rightsinfo: Información de permisos
   save:      Guardar
   saveclose: Guardar y cerrar
   show:      Mostrar
@@ -221,36 +221,36 @@ dialog:
     imgdef3: o una imagen enlazada desde otra parte de la colección del álbum
     imgdef4: un “enlace“
     login0: Al iniciar sesión como guest
-    login1: tendrás derechos limitados (ocultar, seleccionar y mover miniaturas mediante arrastrar y soltar; ir a la imagen original). Puedes obtener más derechos con un inicio de sesión personal (por ejemplo, realizar y guardar cambios en los pies de foto). El inicio de sesión personal solo puede obtenerse a través de un administrador del sistema
+    login1: tendrás permisos limitados (ocultar, seleccionar y mover miniaturas mediante arrastrar y soltar; ir a la imagen original). Puedes obtener más permisos con un inicio de sesión personal (por ejemplo, realizar y guardar cambios en los pies de foto). El inicio de sesión personal solo puede obtenerse a través de un administrador del sistema
     ihrcm0: Cada imagen tiene un menú
     ihrcm1: (⡇en las imagenes miniaturas) con comandos/funciones
-    ctrlclick:  Ctrl + clic (⌘ + clic)
-    ihrcm2: una imagen también muestra el menú (⌘ con otros teclados)
-    mark0:  "<b>Seleccione una imagen</b> en la esquina superior derecha, o:"
+    ctrlclick:  Ctrl + clic
+    ihrcm2: una imagen también muestra el menú (⌘ sustituye a Ctrl en algunos teclados)
+    mark0:  "<b>Seleccionar una imagen</b> en la esquina superior derecha, o:"
     shift0: Mayús + clic
-    shift1: una imagen lo selecciona o deselecciona
+    shift1: una imagen lo seleccionar o deseleccionar
     green0: Una imagen con un borde inferior verde
     green1: está enlazada desde otro álbum; puedes acceder al álbum original a través del menú ( ⡇) de la miniatura
     flebu: Los botones de la izquierda
     wviva: cuáles son visibles varía
-    mmenu: "Menú principal: Vista general del álbum (mapa del sitio), seleccione el álbum que desea mostrar"
+    mmenu: "Menú principal: Vista general del álbum (mapa del sitio), seleccionar el álbum que desear mostrar"
     tools: Herramientas para la colección de álbumes
-    find:  Busca imágenes en la colección de álbumes mediante una búsqueda de texto
+    find:  Buscar imágenes en la colección de álbumes mediante una búsqueda de texto
     qmark: Mostrar/ocultar esta guía del usuario
-    rload: Recarga el álbum y restaura los cambios no guardados (botón de ’deshacer’, aunque no se refiere a cambios de texto, imágenes borradas, etc.)¹ ²
+    rload: Recargar el álbum y restaurar los cambios no guardados (botón de ’deshacer’, aunque no se refiere a cambios de texto, imágenes borradas, etc.)¹ ²
     names: Mostrar/ocultar nombre de la imagen (nombre del archivo sin la extensión)
     hide:  Mostrar/ocultar ’imágenes escondidas’ (ocultas con el menú de miniaturas)
     save:  Guardar cambios en el álbum¹ que, por lo demás, son temporales y pueden restaurarse²
     uptop: Ir a la parte superior de la página
     note1: "¹ Los cambios son: desplazamiento de miniaturas mediante arrastrar y soltar, y opción de ocultarlas o mostrarlas desde el menú de miniaturas"
     note2: ² Restaurar también puede, en ocasiones, mejorar la visualización de imágenes incompletas
-    advice: "<b>Otros botones</b>: ¡Explora por tu cuenta! Y utiliza la <b>tecla Esc</b> (consulta más abajo)"
+    advice: "<b>Otros botones</b>: ¡Explorar por lo cuenta! Y utilizar la <b>tecla Esc</b> (consultar más abajo)"
     keyb: Teclado
-    F1:   muestra esta guía del usuario &ndash; la tecla Esc la cierra
-    hilo: aumenta y reduce la escala de la imagen
-    zero: (cero) restablece (⌘ con otros teclados)
-    F11:  inicia o finaliza la visualización a pantalla completa
-    right: Las teclas de <b>flecha derecha</b> o <b>flecha izquierda</b> permiten avanzar o retroceder de imagen
+    F1:   mostrar esta guía del usuario &ndash; la tecla Esc la cierra
+    hilo: aumentar y reducir la escala de la imagen
+    zero: (cero) restablecer (⌘ sustituye a Ctrl en algunos teclados)
+    F11:  iniciar o finalizar la visualización a pantalla completa
+    right: Las teclas de <b>flecha derecha</b> o <b>flecha izquierda</b> permiten avanzar o retroceder de imagen (y también para iniciar una presentación)
     A:    La tecla <b>A</b> inicia el cambio automático de imágenes; la tecla Esc lo cancela
     F:    La tecla <b>F</b> abre ’Buscar imágenes’ (la ventana de búsqueda), y la tecla Esc la cierra
     Esc:  <b>Esc</b> es la tecla de finalización e interrupción para cambiar de imagen, cerrar ventanas, etc.
@@ -259,7 +259,7 @@ dialog:
     filename: Nombre del archivo
     header: Información sobre la imagen original
   login:
-    header:   Inicio de sesión y derechos de usuario
+    header:   Inicio de sesión y permisos de usuario
     user:     Usuario
     name:     Nombre
     password: Contraseña
@@ -268,8 +268,8 @@ dialog:
     text3: nombres de usuario sin contraseña
     error: Nombre de usuario o contraseña incorrecto, ¡intentar otra vez!
   rights:
-    header: Lista de derechos del usuario y su significado, junto con los términos legales de uso en la parte inferior
-    text0: "Los derechos actuales aparecen marcados junto a la columna de números:"
+    header: Lista de permisos del usuario y su significado, junto con los términos legales de uso en la parte inferior
+    text0: "Los permisos actuales aparecen marcados junto a la columna de números:"
     text1: Se le permite ver y conservar las imágenes para su uso personal, pero no distribuirlas. Tampoco podrá
     text2: utilizarlos con fines comerciales o lucrativos. Usted se compromete a respetar la legislación vigente en
     text3: materia de derechos de autor y a no transferir imágenes a terceros. Por favor, dirija cualquier consulta sobre
@@ -324,12 +324,12 @@ plusExplain: ¡Los subálbumes también tienen subálbumes!
 printOut: "Imprimir\nimagen"
 recommended: Número máximo de imágenes por álbum propuesto
 reloadApp: ¡Recarga la aplicación!
-seconds: "Seleccione los segundos\npor imagen"
+seconds: "Seleccionar los segundos\npor imagen"
 secprow: "o segundos por\nlínea de subtítulo"
 select:
-  language: "Elija\xa0idioma"
+  language: "Eligir\xa0idioma"
   languagetext: Español
-  value: Seleccione un valor
+  value: Seleccionar un valor
 selectAlbumMove: ¿Mover a qué álbum?
 selectAlbumLink: ¿Enlace a qué álbum?
 selectTarget: Seleccionar álbum de destino
@@ -349,8 +349,8 @@ write:
              Huéspedes solo pueden recargar<br><br>
              <span style="font-weight:normal;color:#000">Con suerte, el problema de arrastrar y soltar<br>
              se solucionará finalmente</span>
-  albumName: Introduce el nombre del álbum
-  chooseAlbum: Ningún álbum seleccionado; ¡selecciona uno!
+  albumName: Introducir el nombre del álbum
+  chooseAlbum: Ningún álbum seleccionado; ¡seleccionar uno!
   chooseBoth: ¿Deben ambas imágenes seleccionadas
   chooseErase: realmente se pueden eliminar?
   chooseFirst: moverse al principio?
@@ -363,7 +363,7 @@ write:
   chosenNone: ¡No se ha seleccionado ninguna imagen!<br>
               <br>Al menos la imagen sobre la que haga clic debe estar marcada.
               <br>Esto se aplica a la eliminación como medida de seguridad.
-  chooseOne:  ¿Debe esta imagen
+  chooseOne:  ¿Deber esta imagen
   chooseRemove:  ¿Se deben eliminar todas las {n}<br>imágenes de la lista?
   chooseRemove1: ¿Se debe eliminar la imagen<br>seleccionada de la lista?
   chooseRemove2: ¿Se deben eliminar de la lista<br>ambas imágenes seleccionadas?
@@ -393,21 +393,21 @@ write:
   find3: notas
   find4: nombres de álbumes
   find5: nombres de imagen
-  find6: "Si se desea buscar un espacio en blanco: escriba % (no separa)"
-  find7: "Seleccione una regla para palabras, fragmentos de texto o términos de búsqueda separados:"
+  find6: "Si se desea buscar un espacio en blanco: escribir % (no separa)"
+  find7: "Seleccionar una regla para palabras, fragmentos de texto o términos de búsqueda separados:"
   find8: "&nbsp;todas&nbsp;en&nbsp;una&nbsp;sola&nbsp;imagen"
   find9: "&nbsp;al&nbsp;menos&nbsp;una&nbsp;de&nbsp;ellas&nbsp;se&nbsp;debe&nbsp;encontrarse&nbsp;en&nbsp;una&nbsp;imagen"
   findHelpHeader: Cómo buscar imágenes
   findHelpHeader1: (sin enlaces)
   findResultHeader: Resumen de {n} imágenes, encontradas en <b>{c}</b>
   findHelp0: Buscar en subtítulos, etc.
-  findHelp1: Seleccione en la línea <span>Buscar en:</span> qué campos de texto deben incluirse en la búsqueda (rojo = seleccionado).
+  findHelp1: Seleccionar en la línea <span>Buscar en:</span> qué campos de texto deben incluirse en la búsqueda (rojo = seleccionado).
   findHelp2: "<span>En la última línea</span>, puedes elegir una de dos opciones:"
-  findHelp3: "<span>1</span>. Seleccionas <span>todas en una sola...</span> y luego escribes en el cuadro de texto de arriba; aquí tienes algunos ejemplos (resaltados en azul):
+  findHelp3: "<span>1</span>. Seleccionar <span>todas en una sola...</span> y luego escribes en el cuadro de texto de arriba; aquí tienes algunos ejemplos (resaltados en azul):
             <br>
             &nbsp;&nbsp;&nbsp;&nbsp; <span>nils jacobss</span> (dos elementos de búsqueda) encuentra todas las imágenes con el texto ’Nils Jacobsson’ pero también otras imágenes con los nombres ’Nils’ y ’Jacobss’ en el texto, por ejemplo, ’Nils Jonasson’ y ’Bertil Jacobsson’.<br>
             &nbsp;&nbsp;&nbsp;&nbsp; <span>nils%jacobs</span> (un único término de búsqueda) encuentra imágenes con, por ejemplo, ’Nils Jacobsson’ y/o ’Nils Jacobsen’."
-  findHelp4: "<span>2</span>. Seleccionas <span>al menos una de ellas debe encontrarse...</span> y escribe, por ejemplo:
+  findHelp4: "<span>2</span>. Seleccionar <span>al menos una de ellas debe encontrarse...</span> y escribe, por ejemplo:
             <br>
             &nbsp;&nbsp;&nbsp;&nbsp; <span>nils jacobss</span> (dos términos de búsqueda) encuentra todas las imágenes con el texto ’Nils Jacobsson’ y también todas aquellas que contengan ’Nils’ o ’Jacobss’ en el texto; por ejemplo, ’Fredrik Nilson’ y/o ’Filip Jacobsson’ (pero no ’Nisse Jacobson’).<br>
             &nbsp;&nbsp;&nbsp;&nbsp; <span>nils%jacobs</span> (un único término de búsqueda) encuentra imágenes que contienen, por ejemplo, ’Nils Jacobsson’ o ’Nils Jacobsen’ (lo mismo que <span>1</span>, al tratarse de un solo término de búsqueda)."
@@ -447,10 +447,10 @@ write:
   tool41: Buscar nombres de imagen duplicados en <b>{a}</b>, incluyendo todos los subálbumes
   tool42: Buscar nombres de imagen duplicados
   tool5: Subir imágenes
-  tool51: Seleccione los archivos de imagen para cargar
+  tool51: Seleccionar los archivos de imagen para cargar
   tool6: Actualizar datos de búsqueda
   tool61: (puede tardar unos minutos)
-  tool7: Intenta buscar imágenes similares
+  tool7: Intentar buscar imágenes similares
   tool8: Crear una lista de textos para las imágenes mostradas
   tool9: Gestionar propias imágenes favoritas
   tool99: ¡Aquí no hay nada que elegir!

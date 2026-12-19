@@ -223,8 +223,8 @@ dialog:
     login1: hat nur beschränkte Rechte (Vorschaubilder verstecken, markieren und mit drag & drop bewegen; zum Originalbild gehen). Nach persönlichem Login (Anmeldung) erfolgen weitere Rechte (z.B. Bildunterschriften ändern und speichern). Nur Systemadministrierende können ein persönliches Login bereitstellen
     ihrcm0: Jedes Bild hat ein Menü
     ihrcm1: (⡇in den Miniaturbildern) mit Befehlen/Funktionen
-    ctrlclick: Ctrl + klicken (⌘ + klicken)
-    ihrcm2: einem Bild öffnet es auch (⌘ mit einige andere Tastaturen)
+    ctrlclick: Ctrl + klicken
+    ihrcm2: einem Bild öffnet es auch (⌘ wird Ctrl ersetzen auf manchen Tastaturen)
     mark0:  "<b>Ein Bild auswählen</b> in der oberen rechten Ecke, oder:"
     shift0: Shift + klicken
     shift1: auf einem Bild macht markieren/ausmarkieren
@@ -247,9 +247,9 @@ dialog:
     keyb: Tastatur
     F1:   öffnet dieses Benutzerhandbuch &ndash; die Esc-Taste schließt es
     hilo: erhöht oder verringert die Bildskalierung
-    zero: (null) setzt es zurück (⌘ mit einige andere Tastaturen)
+    zero: (null) setzt es zurück (⌘ wird Ctrl ersetzen auf manchen Tastaturen)
     F11:  Vollbildanzeige wird gestartet bzw. gestoppt
-    right: <b>Rechtspfeil</b>- oder <b>Linkspfeiltaste</b> schaltet das Bild vorwärts oder rückwärts
+    right: <b>Rechtspfeil</b>- oder <b>Linkspfeiltaste</b> schaltet das Bild vorwärts oder rückwärts (kann auch eine Bildshow starten)
     A:    Die <b>A</b>-Taste startet den automatischen Bildwechsel &ndash; die Esc-Taste bricht ab
     F:    Die <b>F</b>-Taste öffnet „Bilder finden” (das Suchfenster) &ndash; die Esc-Taste schließt es
     Esc:  <b>Esc</b> ist die End- und Abbruchtaste zum Wechseln von Bildern, Schließen von Fenstern usw.

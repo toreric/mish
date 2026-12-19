@@ -225,8 +225,8 @@ dialog:
     login1: har du bara vissa rättigheter (gömma, markera och flytta miniatyrer med dra + släpp; gå till originalbild). Med personlig inloggning kan du få fler rättigheter (till exempel göra bildtextändringar och och spara dem). Personlig inloggning kan bara fås från en systemadministratör
     ihrcm0: Varje bild har en meny
     ihrcm1: (⡇i miniatyrbilderna) med kommandon/funktioner
-    ctrlclick: Ctrl + klick (⌘ + klick)
-    ihrcm2: på en bild visar också menyn (⌘ med vissa andra tangentbord)
+    ctrlclick: Ctrl + klick
+    ihrcm2: på en bild visar också menyn (⌘ ersätter Ctrl på vissa tangentbord)
     mark0:  "<b>Markera en bild</b> uppe i högra hörnet, eller:"
     shift0: Skifttangent + klick
     shift1: på en bild markerar/avmarkerar den
@@ -249,9 +249,9 @@ dialog:
     keyb: Tangentbordet
     F1:   visar den här användarhandledningen &ndash; Esc-tangenten stänger den
     hilo: ökar respektive minskar bildskalningen
-    zero: (noll) återställer (⌘ med vissa andra tangentbord)
+    zero: (noll) återställer (⌘ ersätter Ctrl på vissa tangentbord)
     F11:  används för att börja eller avsluta helskärmsvisning
-    right: <b>Högerpil</b>- eller <b>vänsterpiltangenten</b> växlar bild framåt eller bakåt
+    right: <b>Högerpil</b>- eller <b>vänsterpiltangenten</b> växlar bild framåt eller bakåt (kan även starta bildvisning)
     A:    <b>A</b>-tangenten startar automatisk bildväxling &ndash; Esc-tangenten avbryter
     F:    <b>F</b>-tangenten öppnar ’Finn bilder’ (sökfönstret) &ndash; Esc-tangenten stänger det
     Esc:  <b>Esc</b> är avslutnings- och avbrottstangent för bildväxling, fönsterstängning m.m.

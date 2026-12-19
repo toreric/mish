@@ -224,8 +224,8 @@ dialog:
     login1: you will have limited rights (hide, select, and move thumbnails by drag'n-drop; go to original image). You can get more rights with a personal login (for example, make and save caption changes). A personal login can only be obtained from a system administrator
     ihrcm0: Each image has a menu
     ihrcm1: (⡇in the thumbnails) with commands/functions
-    ctrlclick:  Ctrl + click (⌘ + click)
-    ihrcm2: an image also shows the menu (⌘ with some other keyboards)
+    ctrlclick:  Ctrl + click
+    ihrcm2: an image also shows the menu (⌘ replaces Ctrl on some keyboards)
     mark0:  "<b>Select an image</b> in the upper right corner, or:"
     shift0: Shift + click
     shift1: an image selects/deselects it
@@ -248,9 +248,9 @@ dialog:
     keyb: Keyboard
     F1:   shows this user guide &ndash; the Esc key closes it
     hilo: increases and decreases the image scaling
-    zero: (zero) resets (⌘ with some other keyboards)
+    zero: (zero) resets (⌘ replaces Ctrl on some keyboards)
     F11:  starts or ends full screen display
-    right: <b>Right arrow</b> or <b>Left arrow key</b> switches image forwards or backwards
+    right: <b>Right arrow</b> or <b>Left arrow key</b> switches image forwards or backwards (can also start a slideshow)
     A:    The <b>A</b> key starts automatic image switching &ndash; the Esc key cancels
     F:    The <b>F</b> key opens 'Find Images' (the search window) &ndash; the Esc key closes it
     Esc:  <b>Esc</b> is the end and break key for switching images, closing windows, etc.
