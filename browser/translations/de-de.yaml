@@ -3,10 +3,10 @@ price_banner: "{product} kostet {price, number, ::currency/EUR}"
 # For the main menu = MenuMain component
 selalbumcoll: Albensammlung wählen
 albumcollinfo: Albensammlung (oder Albenstamm)
-albumcare: Albumwerkzeuge für
-albumcareinfo: Löschen, neu erstellen, Bilder sortieren, nach Duplikaten suchen, und mehr
+#albumcare: Albumwerkzeuge für
+#albumcareinfo: Löschen, neu erstellen, Bilder sortieren, nach Duplikaten suchen, und mehr
 albumcoll: Albensammlung
-albumcollshow: Albumliste ein-/ausblenden
+#albumcollshow: Albumliste ein-/ausblenden
 openallalb: Unteralben zeigen/verbergen
 showselected: Gewähltes Album anzeigen
 tmpalbum0: ...und zuletzt eine zufällige .Id

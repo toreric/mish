@@ -3,10 +3,10 @@ price_banner: "{product} kostar {price, number, ::currency/EUR}"
 # For the main menu = MenuMain component
 selalbumcoll: Välj albumsamling
 albumcollinfo: Albumsamling (eller albumrot)
-albumcare: Albumverktyg för
-albumcareinfo: Ta bort, gör nytt, bildsortera, dublettsökning, med mera
+#albumcare: Albumverktyg för
+#albumcareinfo: Ta bort, gör nytt, bildsortera, dublettsökning, med mera
 albumcoll: Albumsamling
-albumcollshow: Visa/dölj albumlistan
+#albumcollshow: Visa/dölj albumlistan
 openallalb: Visa/dölj underalbum
 showselected: Visa valt album
 tmpalbum0: ...och sist en slumpad .id
