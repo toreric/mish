@@ -43,8 +43,8 @@ all: todas
 allInAlbum: (al álbum)
 and: y
 autoShow: "Cambio de imagen\nautomático [A]"
-captionFor: Pies de imagen para
-captionSaved: guardado
+captionFor: Pie de imagen guardado para
+captionSaved: ""  #¡Importante!
 checkuncheck: Marcar o desmarcar todas
 chooseShow: "Elige ver en <b>{f}</b> o en su propio álbum"
 created: creado
@@ -63,7 +63,7 @@ errTxtRecover: Recupera el texto perdido recargando el álbum (restaura los camb
 explainLink: se muestra aquí como imagen enlazada
 Filename: Nombre del archivo
 findDuplicates: buscar duplicados
-findImageDups: Busca posibles duplicados de esta imagen
+findImageDups: Buscar posibles duplicados de esta imagen
 for: para
 found: Encontradas
 futureFacility: Aún no implementado
@@ -78,7 +78,7 @@ home: a&nbsp;la&nbsp;página&nbsp;principal&nbsp;de
 homemain: página&nbsp;principal
 images: imágenes
 imageFind: Buscar imágenes
-imageSearch: Buscar en subtítulos, etc.
+imageSearch: Buscar textos de imagenes
 in: en
 information: Información
 intlcode: en-us
@@ -115,7 +115,8 @@ popBlock: ¡El navegador está bloqueando las ventanas emergentes!
 previous: anterior
 remove: ELIMINAR...
 return: fuera = volver
-rights: permisos
+rightsright: ""
+rightsleft: permisos
 saved: G U A R D A D O
 searchedFor: Se buscó
 searchHelp: Ayuda de búsqueda
@@ -128,7 +129,7 @@ Size: Tamaño
 status: Estado
 subalbum:  subálbum
 subalbums: subálbumes
-toggtext: "Mostrar/ocultar\nleyendas de las imágenes"
+toggtext: "Mostrar/ocultar\npies de imagen"
 txtGif: ¡Imagen Gif! Solo se le puede asignar texto temporal y no de forma permanente
 wait: esperar
 with: con
@@ -175,11 +176,12 @@ button:
   #the initial 0 means link==false, move==true
   moveFunc:  0Transferir al álbum seleccionado
   notes:     Notas
-  optchuser: "Información\xa0sobre\xa0permisos\nCambiar\xa0de\xa0usuario"
+  optchuser: "Información\xa0sobre\xa0permisos\n
+             Cambiar\xa0de\xa0usuario"
   remove:    Eliminar
   restart:   "Recarga el navegador\n
              haciendo clic aquí"
-  rights:    Sobre permisos
+  rights:    Permisos
   rightsinfo: Información de permisos
   save:      Guardar
   saveclose: Guardar y cerrar
@@ -192,7 +194,7 @@ buttons:
   left:
     main: "Menú\xa0principal:\nColección\xa0de\xa0álbumes"
 
-    find: "Buscar\xa0en\xa0subtítulos\ny\xa0más\xa0[F]"
+    find: "Buscar\xa0textos\xa0de\nimagenes\xa0[F]"
 
     help: "Guía\xa0del\nusuario\xa0[F1]"
 
@@ -203,14 +205,14 @@ buttons:
     save: Guardar cambios
     mail: "Please\xa0mail\xa0a\xa0question\nor\xa0end\xa0a\xa0essage\xa0with\nadditional\xa0information\n(or\xa0corrections!)"
 
-    up: "Ir\xa0al\xa0inicio\xa0(mostrar\nprimera\xa0línea)\n[pgUp]"
+    up: "Ir\xa0al\xa0principio\n[pgUp]"
 
     meet: "Meeting:\xa0See\xa0you\xa0on\nInternet\xa0(in\xa0new\xa0window).\nPlease\xa0agree\xa0whith\xa0the\npeople\xa0you\xa0will\xa0see.\xa0Then,\nno\xa0invitation\xa0is\xa0needed\n–\xa0you\xa0just\xa0click\xa0here!"
 
-changeWithReason: "cambio con<br>&nbsp;motivo: el número máximo sugerido es de unos <b>100</b>"
+changeWithReason: "cambiar con<br>&nbsp;motivo: el número máximo sugerido es de unos <b>100</b>"
 dialog:
   find:
-    header: Busca imágenes en la colección de álbumes
+    header: Buscar imágenes en la colección de álbumes
     nolinks: (no enlazadas)
   help:
     header: Guía del usuario
@@ -263,8 +265,8 @@ dialog:
     user:     Usuario
     name:     Nombre
     password: Contraseña
-    text1: Ahora has iniciado sesión como
-    text2: Si tienes motivos para cambiar, hazlo aquí
+    text1: Has iniciado sesión como
+    text2: Si deseas cambiar de usuario, puedes hacerlo aquí
     text3: nombres de usuario sin contraseña
     error: Nombre de usuario o contraseña incorrecto, ¡intentar otra vez!
   rights:
@@ -298,12 +300,12 @@ filesProceed: con los aprobados
 filesQueued: "Archivos en cola: {n}"
 foundExplain: Imágenes encontradas
 fullSize: "Nueva ventana de zoom\nCuando esté enfocado, pulse:\n+ = acercar\n– = alejar\nflecha = mover\n0 = ajustar a la ventana\n1 = 100%\n2 = 200%\nClic del ratón: mostrar detalles"
-gomini: "Retorno\n
+gomini: "Volver\n
         [Esc]"
-gonext: "Próxima\n
+gonext: "Siguiente\n
         imagen [>]"
-goprev: "Previa\n
-        imagen [<]"
+goprev: "Imagen\n
+        anterior [<]"
 gotext: en el álbum
 goto: Ir a la imagen original
 header: Mish galería de imágenes
@@ -324,8 +326,8 @@ plusExplain: ¡Los subálbumes también tienen subálbumes!
 printOut: "Imprimir\nimagen"
 recommended: Número máximo de imágenes por álbum propuesto
 reloadApp: ¡Recarga la aplicación!
-seconds: "Seleccionar los segundos\npor imagen"
-secprow: "o segundos por\nlínea de subtítulo"
+seconds: "Segundos\npor imagen"
+secprow: "o segundos por línea\nde pie de imagen"
 select:
   language: "Eligir\xa0idioma"
   languagetext: Español
@@ -368,11 +370,11 @@ write:
   chooseRemove1: ¿Se debe eliminar la imagen<br>seleccionada de la lista?
   chooseRemove2: ¿Se deben eliminar de la lista<br>ambas imágenes seleccionadas?
   chooseThis: "Álbum seleccionado: <b>{a}</b>"
-#  chooseTool: Choose tool
+  #chooseTool: Choose tool
   confirm: ¡No se usa, repórtalo!
   creator: 'Origen: Fuente del fotógrafo'
   dbUpdated: Base de datos de textos actualizada
-  description: 'Leyenda: Cuándo, dónde, qué, quién'
+  description: 'Pie de imagen: Cuándo, dónde, qué, quién'
   dialogDupResult: Búsqueda de nombres duplicados en <b>{a}</b>
   doEraOri:  "NOTA: ¡Se incluyen las imágenes originales!"
   doEraOri1: "NOTA: ¡Se incluye la imagen original!"
@@ -388,7 +390,7 @@ write:
   eraseOption1: ¡ADVERTENCIA! ¡Las IMÁGENES ORIGINALES de los enlaces también se eliminarán ahora!
   eraseOption2: Bueno para eliminar duplicados; ¡úsalo con cuidado!
   find0: "Buscar en:"
-  find1: leyendas (textos superiores)
+  find1: pies (textos superiores)
   find2: orígenes (textos inferiores)
   find3: notas
   find4: nombres de álbumes
@@ -400,7 +402,7 @@ write:
   findHelpHeader: Cómo buscar imágenes
   findHelpHeader1: (sin enlaces)
   findResultHeader: Resumen de {n} imágenes, encontradas en <b>{c}</b>
-  findHelp0: Buscar en subtítulos, etc.
+  findHelp0: Buscar textos de imagenes
   findHelp1: Seleccionar en la línea <span>Buscar en:</span> qué campos de texto deben incluirse en la búsqueda (rojo = seleccionado).
   findHelp2: "<span>En la última línea</span>, puedes elegir una de dos opciones:"
   findHelp3: "<span>1</span>. Seleccionar <span>todas en una sola...</span> y luego escribes en el cuadro de texto de arriba; aquí tienes algunos ejemplos (resaltados en azul):
@@ -429,15 +431,15 @@ write:
   notes: Notas que no se muestran junto con la imagen
   originUntouch: "<b>NOTAR</b> que existe una diferencia entre las imágenes: los nombres de las imágenes en verde no se refieren a las <b>imágenes originales</b> propiamente dichas, sino a <b>imágenes enlazadas</b> (o, simplemente, <b>enlaces</b>). Una imagen con un borde inferior verde es, en realidad, solo un enlace a su imagen original situada en otro álbum. La imagen original permanece intacta incluso cuando se elimina el enlace a ella."
   reloadRequired: <br><br> El cambio en la estructura de los álbumes requiere un reinicio.<br>
-  searchTerms: Escribe los términos de búsqueda separados por espacios, no importa si son mayúsculas o minúsculas, ni tampoco diacríticos excepto üåäö (elija a continuación en qué textos buscar)
+  searchTerms: Escribir los términos de búsqueda separados por espacios. No se distinguen mayúsculas y minúsculas ni caracteres acentuados, excepto ü, å, ä y ö. Seleccionar a continuación los campos de texto en los que desea buscar
   set0: Seleccionar configuración
   setBeep: Sonar por clics del ratón (temporalmente)
-  setLogin: Empieza siempre cambiando de usuario
+  setLogin: Solicitar siempre el cambio de usuario al iniciar
   setPoop: Mostrar clics del ratón (temporalmente)
   setEraseOriginal: Erase original with link (WARNING!)
   tmpAlb: Álbum para uso temporal
-  tool0: "Elija para <b>{a}</b>:"
-  tool01: "Para <b>todos los álbumes</b> de esta colección, elija:"
+  tool0: "Eligir para <b>{a}</b>:"
+  tool01: "Para <b>todos los álbumes</b> de esta colección, eligir:"
   tool1: Eliminar el álbum (debe estar vacío)
   tool2: Crear un subálbum
   tool3: Ordenar las imágenes por nombre

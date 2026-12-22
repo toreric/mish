@@ -403,7 +403,7 @@ export default class CommonStorageService extends Service {
       const z = getComputedStyle(el).zIndex;
       const n = parseInt(z, 10);
       if (!isNaN(n) && n < 2000000000 && n > maxZ) {
-          console.log('z = ' + n, el.id +'.' + el.classList);
+          // console.log('z = ' + n, el.id +'.' + el.classList);
         maxZ = n;
       }
     });
@@ -616,7 +616,7 @@ export default class CommonStorageService extends Service {
       // console.log('setTreeMax innerHeight', window.innerHeight);
       // console.log('setTreeMax top', atree.getBoundingClientRect().top);
     let max = window.innerHeight - atree.getBoundingClientRect().top;
-    if (max < 16) max =16;
+    if (max < 16) max = 16;
       // console.log('setTreeMax max', max);
     atree.style.maxHeight = max + 'px';
   }

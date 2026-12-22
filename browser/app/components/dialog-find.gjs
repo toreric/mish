@@ -300,7 +300,7 @@ export class DialogFind extends Component {
   }
 
   get showButton() {
-      this.z.loli('this.keepIndex.length = ' + this.keepIndex.length);
+      // this.z.loli('this.keepIndex.length = ' + this.keepIndex.length);
     return this.keepIndex.length > 1 ? true : false;
   }
 
@@ -389,7 +389,7 @@ export class DialogFind extends Component {
         </footer>
       </dialog>
 
-      <dialog id="dialogFindHelp" style="width:min(calc(100vw - 2rem),450px);z-index:18+">
+      <dialog id="dialogFindHelp" style="width:min(calc(100vw - 2rem),450px);z-index:19">
         <header data-dialog-draggable>
           <p>&nbsp;</p>
           <p>{{t 'write.findHelpHeader'}} <span style="color:#080">{{t 'write.findHelpHeader1'}}</span></p>

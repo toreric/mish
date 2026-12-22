@@ -116,7 +116,8 @@ plus: plus
 recommended: Rekommenderat högsta bildantal per album
 remove: RADERA...
 return: utanför = återgå
-rights: rättigheter
+rightsright: -rättigheter
+rightsleft: ""
 saved: S P A R A T
 searchedFor: Sökte efter
 searchHelp: Sökhjälp
@@ -204,7 +205,7 @@ buttons:
     save: Spara ändringar
     mail: "Mejla\xa0gärna\xa0en\xa0fråga\neller\xa0skicka\xa0andra\nupplysningar\xa0(eller\nkanske en rättelse!)"
 
-    up: "Gå\xa0upp\xa0(visa\növersta\xa0raden)\n[pgUp]"
+    up: "Till\xa0översta\nraden\xa0[pgUp]"
 
     meet: "Internetmöte:\nKom\xa0överens\xa0med\xa0de(n)\ndu\xa0vill\xa0träffa.\xa0Det\xa0behövs\ninga\xa0inbjudningar\xa0–\xa0ni\nbara klickar här!"
 
@@ -368,7 +369,7 @@ write:
   chooseRemove1: Ska den markerade bilden<br>tas bort ur listan?
   chooseRemove2: Ska båda markerade bilderna<br>tas bort ur listan?
   chooseThis: "Valt album: <b>{a}</b>"
-#  chooseTool: Välj verktyg
+  #chooseTool: Välj verktyg
   confirm: Används inte, rapportera!
   creator: "Ursprung: Foto upphov källa"
   dbUpdated: Textsökningsdatabasen uppdaterad

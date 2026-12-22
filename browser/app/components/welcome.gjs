@@ -415,7 +415,7 @@ export default class extends Welcome {
 
             {{!-- Present who's logged in with rights --}}
             {{t 'loggedIn'}}: <b>{{this.z.userName}}</b>
-            {{t 'with'}} [{{this.z.userStatus}}]-{{t 'rights'}}&nbsp;&nbsp;
+            {{t 'with'}} {{t 'rightsleft'}} [{{this.z.userStatus}}]{{t 'rightsright'}}&nbsp;&nbsp;
           </span>
 
         </span>

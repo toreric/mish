@@ -115,10 +115,11 @@ popBlock: Der Browser blockiert Pop-up-Fenster!
 previous: vorheriges
 remove: LÖSCHEN...
 return: außerhalb = zurück
-rights: Rechte
+rightsright: -Rechte
+rightsleft: ""
 saved: GESPEICHERT
 searchedFor: Gesucht
-searchHelp: Suchhilfe
+searchHelp: Suchenhilfe
 selectTreshold: Schwellenwert auswählen
 settings: Einstellungen
 settingsGeneral: Allgemeine Einstellungen
@@ -202,7 +203,7 @@ buttons:
     save: Änderungen speichern
     mail: "Bitte\xa0Frage(n)\xa0mailen,\xa0oder\nNachricht\xa0mit\xa0weitere\nInformationen\xa0(vielleicht\nKorrekturen!)"
 
-    up: "Nach\xa0oben\xa0(erste\nZeile\xa0zeigen)\n[pgUp]"
+    up: "Zur\xa0obersten\xa0Zeile\ngehen\xa0[pgUp]"
 
     meet: "Meeting:\xa0Wir\xa0sehen\xa0uns\xa0im\nInternet\xa0(im\xa0neuen\xa0Fenster).\nBitte stimmen\xa0dem/denen\xa0zu\ndie\xa0getroffen\xa0werden.\xa0Dann\xa0ist\nkeine\xa0Einladung\xa0erforderlich\n–\xa0einfach\xa0hier\xa0klicken!"
 
@@ -367,7 +368,7 @@ write:
   chooseRemove1: Soll das ausgewählte Bild<br>aus der Liste entfernt werden?
   chooseRemove2: Sollen beide ausgewählten Bilder<br>aus der Liste entfernt werden?
   chooseThis: "Ausgewähltes Album: <b>{a}</b>"
-#  chooseTool: Werkzeug wählen
+  #chooseTool: Werkzeug wählen
   confirm: Nicht verwendet, melden!
   creator: "Herkunft: Foto Ursprung Quelle"
   description: "Beschreibung: Wann wo was welche"

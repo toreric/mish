@@ -115,7 +115,8 @@ popBlock: The browser is blocking pop-up windows!
 previous: previous
 remove: REMOVE...
 return: outside = return
-rights: rights
+rightsright: " rights"
+rightsleft: ""
 saved: S A V E D
 searchedFor: Searched for
 searchHelp: Search help
@@ -203,7 +204,7 @@ buttons:
     save: Save changes
     mail: "Please\xa0mail\xa0a\xa0question\nor\xa0send\xa0a\xa0message\xa0with\nadditional\xa0information\n(or\xa0corrections!)"
 
-    up: "To\xa0top\xa0(show\nfirst\xa0line)\n[pgUp]"
+    up: "To\xa0the\xa0top\n[pgUp]"
 
     meet: "Meeting:\xa0See\xa0you\xa0on\nInternet\xa0(in\xa0new\xa0window).\nPlease\xa0agree\xa0whith\xa0the\npeople\xa0you\xa0will\xa0see.\xa0Then,\nno\xa0invitation\xa0is\xa0needed\n–\xa0you\xa0just\xa0click\xa0here!"
 
@@ -368,7 +369,7 @@ write:
   chooseRemove1: Should the selected image<br>be removed from the list?
   chooseRemove2: Should both selected images<br>be removed from the list?
   chooseThis: "Selected album: <b>{a}</b>"
-#  chooseTool: Choose tool
+  #chooseTool: Choose tool
   confirm: Not used, report!
   creator: 'Origin: Photographer Source'
   dbUpdated: Text search database updated

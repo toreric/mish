@@ -151,7 +151,7 @@ export class DialogLogin extends Component {
           <form>
             <p style="margin:1rem">
               {{t 'dialog.login.text1'}} <span>{{this.z.userName}}</span>
-              {{t 'with'}} [<span>{{this.z.userStatus}}</span>]-{{t 'rights'}}.
+              {{t 'with'}} {{t 'rightsleft'}} [<span>{{this.z.userStatus}}</span>]{{t 'rightsright'}}.
               <br>
               {{t 'dialog.login.text2'}}
               <br>
@@ -187,8 +187,8 @@ export class DialogLogin extends Component {
         </header>
         <main style="text-align:center;padding:0 0.25rem 0 0.25rem">
           <p info="Partly copied from dialogLogin">
-            {{t 'dialog.login.text1'}} <span>{{this.z.userName}}</span>
-            {{t 'with'}} [<span>{{this.z.userStatus}}</span>]-{{t 'rights'}}.
+              {{t 'dialog.login.text1'}} <span>{{this.z.userName}}</span>
+              {{t 'with'}} {{t 'rightsleft'}} [<span>{{this.z.userStatus}}</span>]{{t 'rightsright'}}.
             {{t 'dialog.rights.text0'}}
           </p>
           <p style="text-align:left;font-size:85%">

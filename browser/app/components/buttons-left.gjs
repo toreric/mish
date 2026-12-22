@@ -55,8 +55,8 @@ export class ButtonsLeft extends Component {
     this.z.closeDialog('dialogFavorites');
     this.z.albumTools = false;
     this.z.toolsVisible = !this.z.toolsVisible;
-    await new Promise (z => setTimeout (z, 10000));
-    console.log('max = ' + this.z.maxZindex());
+    // await new Promise (z => setTimeout (z, 10000));
+    // console.log('max = ' + this.z.maxZindex());
  }
 
   // ButtonsLeft
