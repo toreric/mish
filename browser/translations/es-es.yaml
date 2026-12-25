@@ -69,7 +69,7 @@ found: Encontradas
 futureFacility: Aún no implementado
 #NOTE: Choose a 'guest: value' which exists in the _imdb_settings.sqlite 'user' table!
 #      Else use instead the standard 'guest: guest'!
-guest: huésped
+guest: invitado
 has: tiene
 hasNo: no tiene
 hidden: escondidas
@@ -179,8 +179,8 @@ button:
   optchuser: "Información\xa0sobre\xa0permisos\n
              Cambiar\xa0de\xa0usuario"
   remove:    Eliminar
-  restart:   "Recarga el navegador\n
-             haciendo clic aquí"
+  restart:   "Haz clic aquí para\n
+             recargar el navegador"
   rights:    Permisos
   rightsinfo: Información de permisos
   save:      Guardar
@@ -222,7 +222,7 @@ dialog:
     imgdef2: imagen original
     imgdef3: o una imagen enlazada desde otra parte de la colección del álbum
     imgdef4: un “enlace“
-    login0: Al iniciar sesión como guest
+    login0: Al iniciar sesión como invitado
     login1: tendrás permisos limitados (ocultar, seleccionar y mover miniaturas mediante arrastrar y soltar; ir a la imagen original). Puedes obtener más permisos con un inicio de sesión personal (por ejemplo, realizar y guardar cambios en los pies de foto). El inicio de sesión personal solo puede obtenerse a través de un administrador del sistema
     ihrcm0: Cada imagen tiene un menú
     ihrcm1: (⡇en las imagenes miniaturas) con comandos/funciones
@@ -430,7 +430,7 @@ write:
   notEmpty: ¡Primero hay que vaciar el álbum!
   notes: Notas que no se muestran junto con la imagen
   originUntouch: "<b>NOTAR</b> que existe una diferencia entre las imágenes: los nombres de las imágenes en verde no se refieren a las <b>imágenes originales</b> propiamente dichas, sino a <b>imágenes enlazadas</b> (o, simplemente, <b>enlaces</b>). Una imagen con un borde inferior verde es, en realidad, solo un enlace a su imagen original situada en otro álbum. La imagen original permanece intacta incluso cuando se elimina el enlace a ella."
-  reloadRequired: <br><br> El cambio en la estructura de los álbumes requiere un reinicio.<br>
+  reloadRequired: <br><br> Los cambios en la estructura de álbumes requieren reinicio.<br>
   searchTerms: Escribir los términos de búsqueda separados por espacios. No se distinguen mayúsculas y minúsculas ni caracteres acentuados, excepto ü, å, ä y ö. Seleccionar a continuación los campos de texto en los que desea buscar
   set0: Seleccionar configuración
   setBeep: Sonar por clics del ratón (temporalmente)

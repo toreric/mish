@@ -28,6 +28,7 @@ export class DialogFavorites extends Component {
   @tracked realArr;
   @tracked indices = [];
   @tracked items = [];
+  @tracked tb = 1;
 
   // This the main reset nameArr/realArr function and the view has priority 1:
   resetArr = () => {
@@ -61,7 +62,10 @@ export class DialogFavorites extends Component {
         countEl.value = tmp.slice(1); // The counter column besides the <textarea>
       }
     }
+    this.tb = this.tb > 0 ? 0 : countEl.value.length-1;
+    countEl.setSelectionRange(this.tb, this.tb);
     countEl.scrollTop = 0; // scroll up
+      console.log('countEl.value = ' + countEl.value.replace(/\n/g, ','));
     // textEl.scrollTop = textEl.scrollHeight; // next line is equivalent
     // textEl.scroll(0, textEl.scrollHeight); // with textEl.scroll()
     textEl.focus();
@@ -109,7 +113,7 @@ export class DialogFavorites extends Component {
       tmp += LF + i;
     }
     countEl.value = tmp.slice(1); // The line count column besides the <textarea>
-      console.log('realArr:', this.realArr);
+      // console.log('realArr:', this.realArr);
     this.resetArr();
   }
 
@@ -172,7 +176,7 @@ export class DialogFavorites extends Component {
   }
 
   initLoadImages = () => { getPromiseState(this.loadImages()); } // avoid "obj" printout
-  // Also set the scroll event listeners, syncroniziing line numbers with image names
+  // Also set the scroll event listeners syncronizing line numbers with image names
   loadImages = async () => { // to be called once from the template
     if (this.first) {
       this.first = false;
@@ -192,7 +196,8 @@ export class DialogFavorites extends Component {
         for (let i=0;i<this.realArr.length;i++) {
           tmp += LF + i;
         }
-        countEl.value = tmp.slice(1); // The counter column besides the <textarea>
+        // Remove first LF from the counter column besides the <textarea>
+        countEl.value = tmp.slice(1);
         // textEl.scrollTop = textEl.scrollHeight; // scroll to bottom
         countEl.scrollTop = 0; // scroll to top
       }
@@ -211,7 +216,8 @@ export class DialogFavorites extends Component {
 
         <div style="width:auto;height:auto;display:flex">
           <textarea id="favCount" class="counts" name="counts" placeholder="0" rows="18" cols="4" style="border:none;background:#ccc;text-align:right;padding-right:0.35rem;width:2rem;margin-top:-1px"></textarea>
-          <textarea id="favText" class="favorites" name="favorites" placeholder="Skriv in favoriter = bildnamn" rows="18" cols="48" autofocus {{on 'change' this.resetArr}}></textarea>
+          <textarea id="favText" class="favorites" name="favorites" placeholder="Skriv in favoriter = bildnamn" rows="18" cols="48" autofocus></textarea>
+          {{!-- <textarea id="favText" class="favorites" name="favorites" placeholder="Skriv in favoriter = bildnamn" rows="18" cols="48" autofocus {{on 'change' this.resetArr}}></textarea> --}}
         </div>
 
       </main>

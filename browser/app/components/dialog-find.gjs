@@ -314,12 +314,12 @@ export class DialogFind extends Component {
     let sWhr = [false, false, false, false, true];
     let data = await this.z.searchText(this.inames[i], false, sWhr, -1);
     let paths = data.trim ().split ('\n');
-    //// Mark with borders all found images in this album
+    // Mark with borders all found images in this album
     this.z.resetBorders();
     for (let j=0; j<paths.length; j++) {
       let fname = paths[j].replace(/^.*\/([^/]+$)/, '$1'); // clean from directories
-      fname = fname.replace(/\.[^.]*$/, ''); // remove fle type
-        this.z.loli('fname: ' + fname, 'color:red');
+      fname = fname.replace(/\.[^.]*$/, ''); // remove file type
+        // this.z.loli('fname: ' + fname, 'color:red');
       this.z.markBorders(fname);
       document.querySelector('img.spinner').style.display = 'none';
     }
