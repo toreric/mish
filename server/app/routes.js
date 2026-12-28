@@ -757,7 +757,7 @@ export default function(app) { // Start module.exports
     // Convert everything to lower case
     // The removeDiacritics funtion bypasses some characters (åäöüÅÄÖÜ)
     // await new Promise(z => setTimeout(z, 277))
-    let like = removeDiacritics (req.body.like)
+    let like = removeDiacritics(req.body.like)
     if (req.body.info != "exact") like = like.toLowerCase() // if not e.g. file name compare
       // console.log("like =", like)
     let cols = eval ("[" + req.body.cols + "]")

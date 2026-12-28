@@ -125,9 +125,28 @@ const beep  =  function(vol, freq, duration){
 document.body.addEventListener('mousedown', async (event) => {
   document.querySelector('body').classList.remove('bordered');
     // console.log('event:', event);
-    // console.log('1target:', event.target.tagName);
+    // console.log('target:', event.target.tagName);
   var tgt = event.target;
-    // console.log('NODENAME =', tgt.nodeName);
+    // console.log('NODENAME = ' + tgt.nodeName);
+
+  let current = event.target.closest('dialog');
+  let outermostDialog = null;
+  // Keep climbing up the DOM tree as long as there is a parent <dialog>
+  while (current) {
+    outermostDialog = current;
+    current = current.parentElement ? current.parentElement.closest('dialog') : null;
+  }
+  if (outermostDialog) {
+      // console.log('Outermost node = ' + outermostDialog.nodeName + '.' + outermostDialog.id);
+    if (!outermostDialog?.open) return;
+    const maxZ = [...document.querySelectorAll('dialog[open]')]
+      .reduce((max, el) => {
+        const z = parseInt(getComputedStyle(el).zIndex, 10);
+        return Number.isNaN(z) ? max : Math.max(max, z);
+      }, 10);
+    outermostDialog.style.zIndex = maxZ + 1;
+  };
+
   if (
     event.button !== 0 || // 0=left, 1=wheel, 2=right
     // Within these there should be no extra 'mousedown' action,

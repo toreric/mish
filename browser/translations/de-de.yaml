@@ -166,7 +166,7 @@ button:
   dosub:     Ein neues Unteralbum erstellen
   findIn:    Suche in
   findDupNames: Doppelte Namen finden
-  listFavorites: Auflisten
+  listClarify: Klären
   keywords:  Stichwörter
   #the initial 1 means link==true, move==false
   linkFunc:  1Zum ausgewählten Album verlinken

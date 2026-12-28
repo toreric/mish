@@ -23,7 +23,7 @@ export class DialogAlert extends Component {
   }
 
     <template>
-    <dialog id="dialogAlert" style="z-index:999" {{on 'keydown' this.detectEscClose}}>
+    <dialog id="dialogAlert" {{on 'keydown' this.detectEscClose}}>
       <header data-dialog-draggable>
         <div style="width:99%">
           <p style="color:blue">{{this.z.infoHeader}}<span></span></p>

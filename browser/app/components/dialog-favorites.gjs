@@ -65,7 +65,7 @@ export class DialogFavorites extends Component {
     this.tb = this.tb > 0 ? 0 : countEl.value.length-1;
     countEl.setSelectionRange(this.tb, this.tb);
     countEl.scrollTop = 0; // scroll up
-      console.log('countEl.value = ' + countEl.value.replace(/\n/g, ','));
+      // console.log('countEl.value = ' + countEl.value.replace(/\n/g, ','));
     // textEl.scrollTop = textEl.scrollHeight; // next line is equivalent
     // textEl.scroll(0, textEl.scrollHeight); // with textEl.scroll()
     textEl.focus();
@@ -205,7 +205,7 @@ export class DialogFavorites extends Component {
   }
 
   <template>
-    <dialog id="dialogFavorites" style="width:min(calc(100vw - 2rem),auto);max-width:480px;z-index:16;transform:none" {{this.listenInput}}>
+    <dialog id="dialogFavorites" style="width:min(calc(100vw - 2rem),auto);max-width:480px;z-index:10;transform:none">
       <header data-dialog-draggable>
         <p>&nbsp;</p>
         <p>{{t 'write.tool9'}}</p>
@@ -225,7 +225,7 @@ export class DialogFavorites extends Component {
 
       <footer data-dialog-draggable style="display:block;text-align:center">
         {{t 'numMarked'}}: {{this.z.numMarked}}<br>
-        <button type="button" {{on 'click' (fn this.resetArr)}}>{{t 'button.listFavorites'}}</button>
+        <button type="button" {{on 'click' (fn this.resetArr)}}>{{t 'button.listClarify'}}</button>
         <button type="button" {{on 'click' (fn this.addImages)}}>{{t 'button.add'}}</button>
         <button type="button" {{on 'click' (fn this.showFavorites)}}>{{t 'button.show'}}</button>
         <button type="button" {{on 'click' (fn this.z.closeDialog 'dialogFavorites')}}>{{t 'button.close'}}</button>

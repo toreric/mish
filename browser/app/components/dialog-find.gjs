@@ -329,7 +329,7 @@ export class DialogFind extends Component {
   <template>
     <div style="display:flex">
 
-      <dialog id="dialogFind" style="width:min(calc(100vw - 1rem),670px);z-index:18;transform:none" {{on 'keydown' this.detectEscClose}}>
+      <dialog id="dialogFind" style="width:min(calc(100vw - 1rem),670px);transform:none" {{on 'keydown' this.detectEscClose}}>
         <header data-dialog-draggable >
           <p>&nbsp;</p>
           <p><b>{{t 'dialog.find.header'}}</b> <span style="color:#080">
@@ -389,7 +389,7 @@ export class DialogFind extends Component {
         </footer>
       </dialog>
 
-      <dialog id="dialogFindHelp" style="width:min(calc(100vw - 2rem),450px);z-index:19">
+      <dialog id="dialogFindHelp" style="width:min(calc(100vw - 2rem),450px)">
         <header data-dialog-draggable>
           <p>&nbsp;</p>
           <p>{{t 'write.findHelpHeader'}} <span style="color:#080">{{t 'write.findHelpHeader1'}}</span></p>
@@ -423,7 +423,7 @@ export class DialogFind extends Component {
         </footer>
       </dialog>
 
-      <dialog id="dialogFindResult" style="max-width:calc(100vw - 2rem);z-index:18">
+      <dialog id="dialogFindResult" style="max-width:calc(100vw - 2rem)">
         <header data-dialog-draggable>
           <p>&nbsp;</p>
           <p>{{{t 'write.findResultHeader' n=this.nchk c=this.z.imdbRoot}}}</p>

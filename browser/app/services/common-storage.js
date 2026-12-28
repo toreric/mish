@@ -1646,7 +1646,6 @@ export default class CommonStorageService extends Service {
     // assemble the new sortOrder list
     this.sortOrder = this.updateOrder();
     // then replace the order file in the album
-    // document.getElementById("divDropZone").style.display = "none"; // If shown...
     var that = this;
     return new Promise( (resolve, reject) => {
       var xhr = new XMLHttpRequest();
@@ -2036,6 +2035,14 @@ export default class CommonStorageService extends Service {
       if (origPos) diaObj.style = '';
       this.loli('opened ' + dialogId);
     }
+
+    const maxZ = [...document.querySelectorAll('dialog[open]')]
+      .reduce((max, el) => {
+        const z = parseInt(getComputedStyle(el).zIndex, 10);
+        return Number.isNaN(z) ? max : Math.max(max, z);
+      }, 10);
+    diaObj.style.zIndex = maxZ + 1;
+
   }
 
   toggleDialog = async (dialogId, origPos) => {
@@ -2052,6 +2059,14 @@ export default class CommonStorageService extends Service {
       diaObj.show();
     }
     this.loli(what + dialogId);
+
+    const maxZ = [...document.querySelectorAll('dialog[open]')]
+      .reduce((max, el) => {
+        const z = parseInt(getComputedStyle(el).zIndex, 10);
+        return Number.isNaN(z) ? max : Math.max(max, z);
+      }, 10);
+    diaObj.style.zIndex = maxZ + 1;
+
   }
 
   openModalDialog = async (dialogId, origPos) => {

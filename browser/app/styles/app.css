@@ -24,9 +24,9 @@ dialog {
 /* max-width at least compatible with dialog-help ... */
   max-width: 95vw;
   max-height: min(60rem,95vh);
-  z-index: 14;
   top: max(3rem,30%);
   position: fixed;
+  z-index: 10;
 }
 dialog > div {
   display: grid;
@@ -717,7 +717,7 @@ a#do_mail,
   text-align: left;
   background: #222;
   opacity: 0.95;
-  z-index: 16;
+  z-index: 1000;
 }
 .mainMenu p {
   /* Prevent highlighting: */

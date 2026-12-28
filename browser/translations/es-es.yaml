@@ -147,7 +147,7 @@ albumSelectInfo: "Seleccione aquí una colección
                   colección de álbumes también
                   se denomina ”álbum raíz”
                   y se ramifica hacia abajo.
-                  – Consejos ante problemas:
+                  – Consejo ante problemas:
                   ¡Recargue el navegador!"
 blockCopyright: "Ventana de tamaño completo bloqueada por motivos de derechos de autor.\n
                 Por favor, póngase en contacto con el titular de los derechos de autor."
@@ -167,7 +167,7 @@ button:
   dosub:     Crear un nuevo subálbum
   findIn:    Buscar en
   findDupNames: Buscar nombres duplicados
-  listFavorites: Listar
+  listClarify: Aclarar
   keywords:  Palabras clave
   #the initial 1 means link==true, move==false
   linkFunc:  1Enlace al álbum seleccionado

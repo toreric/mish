@@ -65,7 +65,7 @@ export class ButtonsLeft extends Component {
     {{!-- <iframe class="intro" src="start.html" style="display:none"></iframe> --}}
 
     {{!-- LEFT BUTTONS without href attributes --}}
-    <div id="smallButtons" draggable="false" ondragstart="return false" style="z-index:10">
+    <div id="smallButtons" draggable="false" ondragstart="return false">
 
       <a id="menuButton" class="smBu" title-2={{t 'buttons.left.main'}} draggable="false" ondragstart="return false" {{on 'click' this.toggleMainMenu}}>&nbsp;</a>
 
