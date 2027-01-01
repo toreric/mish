@@ -605,7 +605,7 @@ img.spinner {
   font-family: Verdana, Geneva, Tahoma, sans-serif;
   font-weight: bold;
   font-size: 100%;
-  color: lightskyblue;
+  color: #aef;
   border: 1px solid #555;
   border-radius: 4px;
   user-select: none;
@@ -627,7 +627,7 @@ div[aria-describedby="textareas"] {
   left: 5px;
   width: 1rem;
   background: transparent;
-  z-index: 5;
+  z-index: 6;
 }
 a.smBu {
   /* Prevent highlighting: */
@@ -667,8 +667,8 @@ a.smBu:hover {
 }
 a#reLd {
   background-color: #444;
-  background-image: url(/images/reload.png);
-  background-size: 0.8em 0.8em !important;
+  background-image: url(/images/reload.svg);
+  background-size: 1.35rem 1.35rem !important;
   background-repeat: no-repeat !important;
   background-position: center !important;
 }
@@ -683,13 +683,13 @@ a#do_mail,
 #toggleHide,
 #toggleHide0 {
   background-color: #444;
-  background-image: url(/images/eyes-blind.png);
+  background-image: url(/images/eye-blocked.svg);
   background-size: 0.9em 0.9em !important;
   background-repeat: no-repeat !important;
   background-position: center !important;
 }
 #menuButton {
-  background: #444 url('/images/favicon0.png') center 0.3rem/1.5rem no-repeat;
+  background: #444 url(/images/four-menu.svg) center 0/2rem no-repeat;
 }
 
 /* for the language flag buttons */

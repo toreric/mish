@@ -346,7 +346,7 @@ totalImgNumber: Número de imágenes en la colección
 write:
   afterSort: Mover imágenes mediante arrastrar y soltar<br>
              no es posible en adelante, pero es<br>
-             restaurado por recargar <a id="reFr0" class="helpIcon"><img draggable="false" src="/images/reload.png"></a> el álbum,<br>
+             restaurado por recargar <a id="reFr0" class="helpIcon"><img draggable="false" src="/images/reload.svg"></a> el álbum,<br>
              después de tal vez haber ahorradolo <a class="helpIcon"><img draggable="false" src="/images/floppy1.png" style="width:.9rem"></a><br><br>
              Huéspedes solo pueden recargar<br><br>
              <span style="font-weight:normal;color:#000">Con suerte, el problema de arrastrar y soltar<br>

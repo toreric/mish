@@ -345,7 +345,7 @@ totalImgNumber: Number of images in the collection
 write:
   afterSort: Drag-and-drop moving of images<br>
              is not possible hereafter, but is<br>
-             restored by reloading <a id="reFr0" class="helpIcon"><img draggable="false" src="/images/reload.png"></a> the album,<br>
+             restored by reloading <a id="reFr0" class="helpIcon"><img draggable="false" src="/images/reload.svg"></a> the album,<br>
              after perhaps having saved <a class="helpIcon"><img draggable="false" src="/images/floppy1.png" style="width:.9rem"></a> it<br><br>
              Guests can only reload<br><br>
              <span style="font-weight:normal;color:#000">Hopefully, the drag-and-drop<br>

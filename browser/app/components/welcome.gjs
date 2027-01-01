@@ -122,7 +122,7 @@ const beep  =  function(vol, freq, duration){
 
 // ALL bubbling mousedowns are caught, even programmatical clicks!
 // Important: ”document.body.” excludes SCROLLBARS, if any!
-document.body.addEventListener('mousedown', async (event) => {
+document.body.addEventListener('mousedown', (event) => {
   document.querySelector('body').classList.remove('bordered');
     // console.log('event:', event);
     // console.log('target:', event.target.tagName);
@@ -137,13 +137,12 @@ document.body.addEventListener('mousedown', async (event) => {
     current = current.parentElement ? current.parentElement.closest('dialog') : null;
   }
   if (outermostDialog) {
-      // console.log('Outermost node = ' + outermostDialog.nodeName + '.' + outermostDialog.id);
+      console.log('Outermost node = ' + outermostDialog.nodeName + '.' + outermostDialog.id);
     if (!outermostDialog?.open) return;
-    const maxZ = [...document.querySelectorAll('dialog[open]')]
-      .reduce((max, el) => {
-        const z = parseInt(getComputedStyle(el).zIndex, 10);
-        return Number.isNaN(z) ? max : Math.max(max, z);
-      }, 10);
+    const maxZ = [...document.querySelectorAll('dialog[open]')].reduce((max, el) => {
+      const z = parseInt(getComputedStyle(el).zIndex, 10);
+      return Number.isNaN(z) ? max : Math.max(max, z);
+    }, 10);
     outermostDialog.style.zIndex = maxZ + 1;
   };
 

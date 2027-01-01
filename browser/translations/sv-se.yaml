@@ -345,7 +345,7 @@ totalImgNumber: Antal bilder i samlingen
 write:
   afterSort: Dra-och-släpp-flyttning av bilder är<br>
              inte möjlig efter detta, men återställs<br>
-             genom att ladda om <a id="reFr0" class="helpIcon"><img draggable="false" src="/images/reload.png"></a> albumet, efter<br>
+             genom att ladda om <a id="reFr0" class="helpIcon"><img draggable="false" src="/images/reload.svg"></a> albumet, efter<br>
              att först eventuellt ha sparat <a class="helpIcon"><img draggable="false" src="/images/floppy1.png" style="width:.9rem"></a> det<br><br>
              Gäster kan bara ladda om<br><br>
              <span style="font-weight:normal;color:#000">Förhoppningsvis ska dra-och-släpp-<br>

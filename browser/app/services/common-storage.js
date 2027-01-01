@@ -5,8 +5,6 @@ import { service } from '@ember/service';
 import { tracked } from '@glimmer/tracking';
 import { htmlSafe } from '@ember/template';
 
-// import { replace } from 'tar';
-// import { query } from 'express';
 import * as he from 'he';
 // USE: <div title={{he.decode 'text'}}></div> ['he' = HTML entities]
 // or  txt = he.decode('text')  or  txt = he.encode('text')
@@ -131,6 +129,7 @@ export default class CommonStorageService extends Service {
   @tracked  imiix = 0; // Shown image index within the DOM array of thumbnails
   // 'maxWarning' may be modified in common settings, preserved in the mish_sett cookie:
   @tracked  maxWarning = 100;  // Recommended max. number of images in an album
+  @tracked  maxZ = 11; // Keep track of dialogs' z-index
   @tracked  numHidden = 0;  // Number of images with hide flag in 'sortOrder'
   @tracked  numImages = 0;  // Total numder of images in the album
   @tracked  numInvisible = 0; // Number of invisible images
@@ -394,20 +393,6 @@ export default class CommonStorageService extends Service {
     index = this.albumHistory[index];
     if (this.albumHistory.length > 1) this.albumHistory.pop();
     await this.openAlbum(index);
-  }
-
-  //#region maxZindex
-  maxZindex = () => {
-    let maxZ = 0;
-    document.querySelectorAll('*').forEach(el => {
-      const z = getComputedStyle(el).zIndex;
-      const n = parseInt(z, 10);
-      if (!isNaN(n) && n < 2000000000 && n > maxZ) {
-          // console.log('z = ' + n, el.id +'.' + el.classList);
-        maxZ = n;
-      }
-    });
-    return maxZ;
   }
 
   //#region homeAlbum
@@ -775,14 +760,14 @@ export default class CommonStorageService extends Service {
   //#region ifHideSet
   ifHideSet = () => { // whether the hidden imgs are invisible
     return document.getElementById('toggleHide')
-    .style.backgroundImage === 'url("/images/eyes-blind.png")';
+    .style.backgroundImage === 'url("/images/eye-blocked.svg")';
   }
 
 
 
   //#region showHidden
   showHidden = () => {
-    document.getElementById('toggleHide').style.backgroundImage = 'url(/images/eyes-white.png)';
+    document.getElementById('toggleHide').style.backgroundImage = 'url(/images/eye.svg)';
     for (let pic of document.querySelectorAll('.img_mini.hidden')) {
       pic.classList.remove('invisible');
     }
@@ -793,7 +778,7 @@ export default class CommonStorageService extends Service {
 
   //#region hideHidden
   hideHidden = () => {
-    document.getElementById('toggleHide').style.backgroundImage = 'url(/images/eyes-blind.png)';
+    document.getElementById('toggleHide').style.backgroundImage = 'url(/images/eye-blocked.svg)';
     let n = 0;
     for (let pic of document.querySelectorAll('.img_mini.hidden')) {
       // console.log('hideHidden:', pic.classList);
@@ -855,7 +840,7 @@ export default class CommonStorageService extends Service {
     if (this.numHidden) document.getElementById('toggleHide').style.display = '';
     else {
       document.getElementById('toggleHide').style.display = 'none';
-      document.getElementById('toggleHide').style.backgroundImage = 'url(/images/eyes-blind.png)';
+      document.getElementById('toggleHide').style.backgroundImage = 'url(/images/eye-blocked.svg)';
     }
     this.numInvisible = document.querySelectorAll('.img_mini.invisible').length;
     this.numLinked = document.querySelectorAll('.img_mini.symlink').length;
@@ -1947,7 +1932,7 @@ export default class CommonStorageService extends Service {
     var menuMain = document.getElementById('menuMain');
     menuMain.style.display = '';
     await new Promise (z => setTimeout (z, 9)); // in openMainMenu
-    menuButton.style.background = "#444 url('/images/cross.png') center 0.6rem/0.9rem no-repeat";
+    menuButton.style.background = "#444 url('/images/cross.png') center 0.6rem/1rem no-repeat";
     // Ensure that the main menu behaves
     let ifshow = this.imdbRoot ? '' : 'none'; // imdbRoot required; ''=true 'none'=false
     document.getElementById('albumHead').style.display = ifshow;
@@ -1964,7 +1949,7 @@ export default class CommonStorageService extends Service {
     var menuButton = document.getElementById('menuButton');
     menuMain.style.display = 'none';
     await new Promise (z => setTimeout (z, 9)); // in closeMainMenu
-    menuButton.style.background = "#444 url('/images/favicon0.png') center 0.3rem/1.5rem no-repeat"; // Also in CSS (app.css)
+    menuButton.style.background = "#444 url('/images/four-menu.svg') center 0/2rem no-repeat"; // Also in CSS (app.css)
     await new Promise (z => setTimeout (z, 29)); // in closeMainMenu
       // console.log('menuButton', menuButton);
     this.loli('closed main menu ' + msg);
@@ -2036,12 +2021,12 @@ export default class CommonStorageService extends Service {
       this.loli('opened ' + dialogId);
     }
 
-    const maxZ = [...document.querySelectorAll('dialog[open]')]
+    this.maxZ = [...document.querySelectorAll('dialog[open]')]
       .reduce((max, el) => {
         const z = parseInt(getComputedStyle(el).zIndex, 10);
         return Number.isNaN(z) ? max : Math.max(max, z);
       }, 10);
-    diaObj.style.zIndex = maxZ + 1;
+    diaObj.style.zIndex = this.maxZ + 1;
 
   }
 
@@ -2060,12 +2045,12 @@ export default class CommonStorageService extends Service {
     }
     this.loli(what + dialogId);
 
-    const maxZ = [...document.querySelectorAll('dialog[open]')]
+    this.maxZ = [...document.querySelectorAll('dialog[open]')]
       .reduce((max, el) => {
         const z = parseInt(getComputedStyle(el).zIndex, 10);
         return Number.isNaN(z) ? max : Math.max(max, z);
       }, 10);
-    diaObj.style.zIndex = maxZ + 1;
+    diaObj.style.zIndex = this.maxZ + 1;
 
   }
 

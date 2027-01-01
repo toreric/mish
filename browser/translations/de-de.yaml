@@ -344,7 +344,7 @@ totalImgNumber: Anzahl der Bilder in der Sammlung
 write:
   afterSort: Das Verschieben von Bildern per Drag-and-Drop<br>
              ist jetzt nicht mehr möglich, aber wird<br>
-             wiederhergestellt durch das Album neu laden <a id="reFr0" class="helpIcon"><img draggable="false" src="/images/reload.png"></a>,<br>
+             wiederhergestellt durch das Album neu laden <a id="reFr0" class="helpIcon"><img draggable="false" src="/images/reload.svg"></a>,<br>
              vielleicht nach vorherigem Speichern <a class="helpIcon"><img draggable="false" src="/images/floppy1.png" style="width:.9rem"></a><br><br>
              Gäste können nur neu laden<br><br>
              <span style="font-weight:normal;color:#000">Hoffentlich wird das Drag-and-Drop-<br>
